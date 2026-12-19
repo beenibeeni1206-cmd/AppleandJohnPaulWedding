@@ -1,1101 +1,861 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>John Paul &amp; Apple Mhe · Wedding Invitation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;1,400;1,600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Paul &amp; Apple Mhe | Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;1,400;1,600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --sage:#778566;
-  --sage-dark:#4f5e43;
-  --cream:#faf7f0;
-  --paper:#fffdf8;
-  --gold:#c9a24a;
-  --gold-dark:#9b7a3c;
-  --champagne:#e8d5b5;
-  --ink:#3d4535;
+  --cream:#faf6ee;
+  --champagne:#e6c9a0;
+  --olive:#6b7a2e;
+  --sage:#6f7d4f;
+  --gold:#b8922f;
+  --text:#4a4f3a;
+  --gray:#8a8a8a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:hidden}
 body{
+  background:var(--cream);
+  color:var(--text);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.2rem;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+
+/* ---------- Music button ---------- */
+.music-btn{
+  position:fixed;top:14px;right:14px;z-index:100;
+  background:rgba(250,246,238,.92);
+  border:1px solid var(--gold);
+  color:var(--olive);
   font-family:'Montserrat',sans-serif;
-  color:var(--ink);
-  background:var(--cream);
+  font-weight:600;font-size:.7rem;letter-spacing:.1em;
+  padding:8px 14px;border-radius:30px;cursor:pointer;
 }
-img{max-width:100%;display:block}
 
-/* ---------- COMMON ---------- */
-.section{
+/* ---------- Cover ---------- */
+#cover{
   position:relative;
-  min-height:100vh;
-  min-height:100svh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:88px 22px;
-  background:var(--cream);
-  overflow:hidden;
+  height:100vh;height:100dvh;
+  background:#efe5cf url('images/cover-bg.jpg') center/cover no-repeat;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:12vh;
+  cursor:pointer;
+  transition:opacity 1.2s ease;
+  outline:none;
 }
-.section.paper{background:var(--paper)}
-.section.welcome-bg{
-  background:var(--cream) url('images/welcome-bg.jpg') center / cover no-repeat;
+#cover.gone{opacity:0;pointer-events:none}
+.tap{
+  font-family:'Montserrat',sans-serif;
+  font-size:.85rem;letter-spacing:.3em;
+  color:#4f5a2c;
+  animation:pulse 2.4s ease-in-out infinite;
 }
-.wrap{max-width:580px;width:100%;margin:0 auto}
+@keyframes pulse{50%{opacity:.4}}
 
+/* ---------- Petals (fixed overlay) ---------- */
+#petals{
+  position:fixed;inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:60;
+}
+.petal{
+  position:absolute;top:-40px;
+  border-radius:0 70% 0 70%;
+  opacity:.9;
+  animation-name:fall;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
+}
+@keyframes fall{
+  0%{transform:translate(0,0) rotate(0deg)}
+  100%{transform:translate(var(--dx),110vh) rotate(540deg)}
+}
+
+/* ---------- Reveal system ---------- */
+.rv{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity 2s ease, transform 2s ease;
+}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Sections ---------- */
+.sec{padding:90px 22px;text-align:center;position:relative}
+.flush{padding:0 0 80px}
+.wrap{max-width:620px;margin:0 auto;padding:0 22px}
+.flush .wrap{padding-top:50px}
+.bgphoto{position:relative;overflow:hidden;isolation:isolate}
+.bgphoto::before{
+  content:"";position:absolute;inset:0;
+  background:var(--bg) center/cover no-repeat;
+  opacity:.16;z-index:-1;
+}
+.bgphoto::after{
+  content:"";position:absolute;inset:0;
+  background:rgba(250,246,238,.84);
+  z-index:-1;
+}
+.bgphoto.dark::before{opacity:.28}
+.bgphoto.dark::after{background:rgba(58,71,44,.84)}
+.band{
+  width:100%;max-height:70vh;object-fit:cover;
+}
+
+/* ---------- Type ---------- */
 .eyebrow{
-  font-size:.68rem;
-  letter-spacing:.35em;
-  text-transform:uppercase;
-  color:var(--gold);
-  font-weight:600;
-  margin-bottom:10px;
+  font-family:'Montserrat',sans-serif;
+  font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--olive);
 }
 .title{
-  font-family:'Cormorant Garamond',serif;
-  font-weight:600;
-  font-size:clamp(2rem,6vw,2.8rem);
-  color:var(--sage-dark);
-  margin-bottom:6px;
-  line-height:1.15;
-}
-.rule{
-  width:90px;
-  height:1px;
-  background:var(--gold);
-  margin:16px auto 22px;
-  position:relative;
-}
-.rule::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:7px;
-  height:7px;
-  background:var(--gold);
-  transform:translate(-50%,-50%) rotate(45deg);
-}
-.kicker{
-  font-size:.68rem;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--gold);
-  font-weight:600;
-  margin:22px 0 8px;
-}
-.section-img{
-  width:100%;
-  height:auto;
-  margin:0 0 30px;
-}
-
-.btn{
-  font-family:'Montserrat',sans-serif;
-  font-size:.7rem;
-  font-weight:600;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  padding:13px 22px;
-  border-radius:40px;
-  border:1px solid var(--sage-dark);
-  background:transparent;
-  color:var(--sage-dark);
-  cursor:pointer;
-  text-decoration:none;
-  display:inline-block;
-  transition:background .3s, color .3s;
-}
-.btn:hover,.btn:active{background:var(--sage-dark);color:var(--cream)}
-.btn-solid{background:var(--sage-dark);color:var(--cream)}
-
-/* Scroll reveal: each element fades in, staggered by --d */
-.reveal{
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity 1.1s ease, transform 1.1s ease;
-  transition-delay:var(--d,0s);
-}
-.reveal.in{opacity:1;transform:none}
-
-/* ---------- COVER (ENVELOPE) ---------- */
-.cover{
-  position:relative;
-  height:100vh;
-  height:100svh;
-  overflow:hidden;
-  background:#3f4a33;
-  perspective:1200px;
-  cursor:pointer;
-  transition:opacity 1.1s ease;
-}
-.cover:focus-visible{outline:2px solid var(--gold);outline-offset:-10px}
-.cover.gone{opacity:0;pointer-events:none}
-
-.cover-layer{
-  position:absolute;
-  inset:0;
-  background:url('images/cover-bg.jpg') center / cover no-repeat;
-}
-/* Envelope body: everything except the top flap */
-.cover-base{
-  clip-path:polygon(9% 0, 0 0, 0 100%, 100% 100%, 100% 10%, 51% 42%);
-}
-/* Top flap: the V-shaped triangle that lifts open */
-.flap{
-  clip-path:polygon(9% 0, 100% 0, 100% 10%, 51% 42%);
-  transform-origin:50% 0;
-  transition:transform 1.2s cubic-bezier(.5,0,.3,1) .25s, opacity .6s ease 1.2s;
-}
-.cover.opened .flap{transform:rotateX(180deg);opacity:0}
-
-/* Gold wax disc drawn over the magnolia seal */
-.seal{
-  position:absolute;
-  left:51%;
-  top:50%;
-  width:calc(max(100vw / 736, 100vh / 1308) * 262);
-  width:calc(max(100vw / 736, 100svh / 1308) * 262);
-  aspect-ratio:1;
-  transform:translate(-50%,-50%);
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:.02em;
-  background:radial-gradient(circle at 35% 30%, #f9eec8 0%, #dcbc6c 34%, #b58d3c 72%, #d2ab5a 100%);
-  box-shadow:
-    inset 0 0 0 2px rgba(255,244,210,.55),
-    inset 0 -10px 20px rgba(90,60,15,.35),
-    inset 0 6px 12px rgba(255,255,230,.4),
-    0 12px 24px rgba(60,45,20,.35);
-  transition:opacity .6s ease, transform .8s ease;
-  z-index:3;
-}
-.seal::before{
-  content:"";
-  position:absolute;
-  inset:9%;
-  border-radius:50%;
-  border:1px solid rgba(255,244,210,.7);
-}
-.seal span{
-  font-family:'Monsieur La Doulaise',cursive;
-  font-size:calc(max(100vw / 736, 100vh / 1308) * 84);
-  font-size:calc(max(100vw / 736, 100svh / 1308) * 84);
-  line-height:1;
-  color:#6e5121;
-  text-shadow:0 1px 0 rgba(255,246,215,.6), 0 -1px 0 rgba(60,40,10,.25);
-}
-.cover.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
-
-.hint{
-  position:absolute;
-  left:50%;
-  bottom:9%;
-  transform:translateX(-50%);
-  background:rgba(255,253,248,.9);
-  color:var(--sage-dark);
-  padding:9px 18px;
-  border-radius:30px;
-  font-size:.66rem;
-  letter-spacing:.25em;
-  text-transform:uppercase;
-  font-weight:600;
-  white-space:nowrap;
-  z-index:4;
-  animation:pulse 2.4s ease-in-out infinite;
-  transition:opacity .5s ease;
-}
-.cover.opened .hint{opacity:0;animation:none}
-@keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
-
-/* ---------- WELCOME ---------- */
-.script-lg{
-  font-family:'Monsieur La Doulaise',cursive;
-  font-size:clamp(2.2rem,8vw,3.2rem);
-  line-height:1.2;
-  color:var(--sage-dark);
-  margin-bottom:10px;
-}
-.script-name{
   font-family:'Monsieur La Doulaise',cursive;
   font-weight:400;
-  font-size:clamp(3.6rem,15vw,6.4rem);
-  line-height:1.1;
-  color:var(--sage-dark);
+  font-size:3.4rem;line-height:1.2;
+  color:var(--sage);
+  margin:6px 0 18px;
 }
-.amp{
-  font-family:'Cormorant Garamond',serif;
+.lead{font-size:1.3rem;line-height:1.7;color:var(--text)}
+.req{
+  font-family:'Playfair Display',Georgia,serif;
   font-style:italic;
-  font-size:2.2rem;
-  line-height:1;
-  color:var(--gold);
-  margin:4px 0;
-}
-
-/* ---------- PARENTS + REQUEST ---------- */
-.script-md{
-  font-family:'Monsieur La Doulaise',cursive;
-  font-size:clamp(2rem,7vw,2.8rem);
-  line-height:1.3;
-  color:var(--sage-dark);
-}
-.parents-line{
-  font-family:'Pinyon Script',cursive;
-  font-size:clamp(1.5rem,5vw,1.9rem);
-  line-height:1.6;
-  color:var(--ink);
-  margin:8px 0;
-}
-.amp-sm{
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  color:var(--gold);
-}
-.request{
-  font-family:'Playfair Display',serif;
-  font-style:italic;
-  font-weight:400;
-  font-size:clamp(1.6rem,5.5vw,2.2rem);
-  line-height:1.3;
-  color:var(--sage-dark);
+  font-size:1.9rem;line-height:1.5;
+  color:var(--sage);
   margin-bottom:12px;
 }
-.request-body{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.25rem,3.8vw,1.5rem);
-  line-height:1.5;
-  color:var(--ink);
-}
-.script-sm{
+.script{
   font-family:'Monsieur La Doulaise',cursive;
-  font-size:clamp(2.6rem,9vw,3.8rem);
-  line-height:1.3;
-  color:var(--sage-dark);
-  margin-top:18px;
+  font-size:3.6rem;line-height:1.25;
+  color:var(--olive);
+}
+.amp{
+  font-family:'Monsieur La Doulaise',cursive;
+  font-size:2.6rem;line-height:1.2;
+  color:var(--gold);
+}
+.parent{
+  font-family:'Pinyon Script',cursive;
+  font-size:2.3rem;line-height:1.35;
+  color:var(--sage);
+}
+.p-amp{
+  font-family:'Pinyon Script',cursive;
+  font-size:1.8rem;line-height:1.2;
+  color:var(--gold);
+}
+.plain-title{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;font-size:2.2rem;line-height:1.3;
+  letter-spacing:.04em;
+  margin-bottom:14px;
+}
+.note{
+  font-family:'Montserrat',sans-serif;
+  font-size:.8rem;letter-spacing:.06em;
+  color:var(--gray);
+  margin-top:22px;
+  transition:opacity 1.2s ease;
+}
+.note.hide{opacity:0}
+
+/* ---------- Welcome ---------- */
+#welcome{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    linear-gradient(rgba(250,246,238,.8),rgba(250,246,238,.92)),
+    url('images/welcome-bg.jpg') center/cover no-repeat;
+  text-align:center;
+  padding:80px 22px;
 }
 
-/* ---------- DATE (SCRATCH TO REVEAL) ---------- */
-.date-boxes{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:26px auto 14px;
-  max-width:460px;
-  width:100%;
+/* ---------- Photos ---------- */
+.couple{
+  width:100%;max-width:520px;margin:0 auto;
 }
-.scratch{
+.photo{
+  width:100%;margin:0 0 28px;
+}
+
+/* ---------- Date / scratch ---------- */
+.scratch-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;max-width:560px;margin:28px auto 0;
+}
+.scratch-card{
   position:relative;
-  height:112px;
-  border:1px solid var(--gold);
-  border-radius:6px;
-  background:var(--paper);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  box-shadow:0 8px 22px rgba(61,69,53,.1);
+  aspect-ratio:3/4;
+  border-radius:14px;overflow:hidden;
+  background:#fbf6ea;
+  box-shadow:0 8px 22px rgba(80,70,40,.18);
+  display:flex;align-items:center;justify-content:center;
 }
 .scratch-text{
-  font-family:'Cormorant Garamond',serif;
+  font-family:'Cormorant Garamond',Georgia,serif;
   font-weight:600;
-  color:var(--sage-dark);
-  font-size:clamp(1.5rem,6vw,2.2rem);
-  line-height:1;
-  padding:0 6px;
+  font-size:clamp(1.3rem,4vw,2rem);
+  color:var(--olive);
 }
-.scratch canvas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  touch-action:none;
-  cursor:crosshair;
-  transition:opacity .7s ease;
+.scratch-card canvas{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  cursor:pointer;touch-action:none;
 }
-.scratch canvas.gone{opacity:0;pointer-events:none}
-.scratch-note{
-  font-size:.68rem;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--gold);
-  transition:opacity .6s ease;
+.time{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;
+  font-size:2rem;
+  color:var(--sage);
+  margin-top:30px;
 }
-.time-line{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.7rem;
-  letter-spacing:.12em;
-  color:var(--sage-dark);
-  margin-top:18px;
-  opacity:0;
-  transform:translateY(10px);
-  transition:opacity 1s ease, transform 1s ease;
-}
-.time-line.show{opacity:1;transform:none}
-.date-photo{
-  width:min(100%,400px);
-  margin:34px auto 0;
-  opacity:0;
-  transform:translateY(16px);
-  transition:opacity 1.4s ease .2s, transform 1.4s ease .2s;
-}
-.date-photo.show{opacity:1;transform:none}
 
-/* ---------- CEREMONY ---------- */
+/* ---------- Ceremony cards ---------- */
 .card{
-  width:100%;
-  background:var(--paper);
-  border:1px solid rgba(201,162,74,.5);
-  border-top:4px solid var(--sage-dark);
-  margin-bottom:26px;
-  box-shadow:0 8px 24px rgba(61,69,53,.08);
-  text-align:center;
-  overflow:hidden;
+  background:rgba(255,255,255,.6);
+  border:1px solid rgba(184,146,47,.35);
+  border-radius:16px;
+  padding:26px 20px;
+  margin:22px auto 0;
+  max-width:520px;
 }
 .card-img{
-  width:100%;
-  height:auto;
+  width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:18px;
 }
-.card-body{padding:22px 20px}
-.card-label{
-  font-size:.64rem;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--gold);
-  font-weight:600;
+.card-title{
+  font-family:'Monsieur La Doulaise',cursive;
+  font-weight:400;font-size:2.4rem;line-height:1.2;
+  color:var(--sage);
+  margin-bottom:8px;
 }
-.card-main{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.5rem;
-  font-weight:600;
-  color:var(--sage-dark);
-  margin:8px 0 4px;
-  line-height:1.2;
+.info{
+  font-family:'Montserrat',sans-serif;
+  font-size:.92rem;line-height:1.8;
+  color:var(--text);
 }
-.card-sub{font-size:.9rem;line-height:1.6}
 .map{
-  display:block;
-  width:100%;
-  height:220px;
-  border:0;
-  margin:16px 0 14px;
+  width:100%;height:240px;border:0;border-radius:12px;margin-top:16px;
+}
+.btn{
+  display:inline-block;margin-top:16px;
+  padding:11px 26px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--olive);
+  font-family:'Montserrat',sans-serif;
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  border-radius:30px;text-decoration:none;cursor:pointer;
 }
 
-/* ---------- VERSE (FULL SCREEN, WHITE TEXT) ---------- */
-.section.verse{
-  padding:0 0 64px;
-  background:linear-gradient(160deg,#66764f 0%,#3f4a33 100%);
-  color:#fff;
-}
-.verse-img{
-  width:100%;
-  height:auto;
-  margin:0 0 36px;
-}
-.verse-text{
+/* ---------- Verse ---------- */
+.verse{
   font-family:'Great Vibes',cursive;
-  font-weight:400;
-  font-size:clamp(3.2rem,11vw,6.2rem);
-  line-height:1.35;
-  color:#fff;
-  padding:0 6vw;
-  text-shadow:0 2px 14px rgba(0,0,0,.3);
+  font-size:2.8rem;line-height:1.45;
+  color:#ffffff;
+  margin-top:10px;
 }
-.verse-ref{
-  margin-top:24px;
-  font-size:.85rem;
-  letter-spacing:.35em;
-  text-transform:uppercase;
-  color:#fff;
+.ref{
+  font-family:'Montserrat',sans-serif;
+  font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+  color:#ffffff;
+  margin-top:18px;
 }
 
-/* ---------- OUR MOMENTS (STORY, NO FRAMES) ---------- */
-.story-img{
-  width:100%;
-  height:auto;
-  margin:0 0 22px;
+/* ---------- Attire ---------- */
+.formal{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;font-size:1.5rem;
+  color:var(--sage);
+  margin-top:20px;
 }
-
-/* ---------- ATTIRE (CENTERED) ---------- */
-.attire-list{
-  margin:14px auto 6px;
-  max-width:420px;
-  font-size:.95rem;
-  line-height:1.9;
-  text-align:center;
+.dress-line{
+  font-family:'Montserrat',sans-serif;
+  font-size:.92rem;line-height:1.9;
 }
-.attire-list strong{color:var(--sage-dark)}
 .swatches{
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  flex-wrap:wrap;
-  margin:6px 0 14px;
+  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+  margin-top:18px;
 }
 .swatch{
-  width:54px;
-  height:54px;
-  border-radius:50%;
-  border:3px solid #fff;
-  background:var(--c);
-  box-shadow:0 0 0 1px rgba(61,69,53,.25), 0 4px 10px rgba(0,0,0,.12);
+  width:46px;height:46px;border-radius:50%;
+  border:2px solid #fff;
+  box-shadow:0 0 0 1px rgba(80,70,40,.25);
   cursor:pointer;
-  transition:transform .25s, box-shadow .25s;
 }
-.swatch:hover,.swatch.on{
-  transform:scale(1.12);
-  box-shadow:0 0 0 2px var(--gold), 0 4px 10px rgba(0,0,0,.15);
+.swatch.on{box-shadow:0 0 0 2px var(--gold)}
+.swatch-name{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;font-size:1.4rem;
+  color:var(--olive);
+  margin-top:18px;min-height:1.8em;
 }
-.swatch-info{
-  min-height:118px;
-  border:1px solid rgba(201,162,74,.5);
-  padding:16px 18px;
-  background:#fff;
-  max-width:440px;
-  width:100%;
-  margin:0 auto 22px;
-  text-align:center;
+.swatch-note{
+  font-family:'Montserrat',sans-serif;
+  font-size:.85rem;line-height:1.7;
+  max-width:460px;margin:6px auto 0;
+  min-height:3em;
 }
-.sw-name{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.5rem;
-  font-weight:600;
-  color:var(--sage-dark);
-}
-.sw-meaning{
-  font-size:.9rem;
-  line-height:1.6;
-  margin-top:6px;
-}
-.no-white{
+.gold-box{
   display:inline-block;
-  padding:14px 20px;
-  border:2px solid var(--gold);
-  background:rgba(201,162,74,.16);
-  font-weight:700;
-  font-size:.95rem;
-  letter-spacing:.12em;
-  color:var(--sage-dark);
+  background:linear-gradient(135deg,#ecd9a0,#b8922f);
+  color:#2e2a18;
+  font-family:'Montserrat',sans-serif;
+  font-weight:600;letter-spacing:.08em;
+  padding:12px 18px;border-radius:8px;
+  margin-top:22px;
 }
 
-/* ---------- PRINCIPAL SPONSORS (SCRIPT, ONE PER LINE) ---------- */
-.script-list{
-  list-style:none;
+/* ---------- Sponsors / entourage ---------- */
+.sponsor{
   font-family:'Pinyon Script',cursive;
-  font-size:clamp(1.6rem,5.4vw,2rem);
-  line-height:1.7;
-  color:var(--sage-dark);
+  font-size:1.9rem;line-height:1.5;
+  color:var(--sage);
+}
+.role{
+  font-family:'Montserrat',sans-serif;
+  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);
+  margin-top:24px;
+}
+.person{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.3rem;line-height:1.6;
 }
 
-/* ---------- GROUPS ---------- */
-.group{margin-bottom:8px}
-.names{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.3rem;
-  line-height:1.5;
-}
-.names.small{font-size:1.1rem}
-
-/* ---------- GIFT ---------- */
-.gift-text{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.6rem,5vw,2.3rem);
-  line-height:1.5;
-  color:var(--ink);
-  padding:0 4px;
+/* ---------- Gift ---------- */
+.gift{
+  font-size:1.6rem;line-height:1.7;
+  max-width:560px;margin:18px auto 0;
 }
 
-/* ---------- COUNTDOWN ---------- */
-.countdown{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin:18px 0 20px;
+/* ---------- Countdown ---------- */
+.cd-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;max-width:520px;margin:26px auto 0;
 }
-.cd-box{
-  background:var(--sage-dark);
-  color:var(--cream);
+.cd{
+  background:#fbf7ec;
+  border:1px solid var(--gold);
+  border-radius:12px;
   padding:14px 4px;
-  border-radius:6px;
 }
-.cd-box b{
+.cd b{
   display:block;
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.8rem,7vw,2.6rem);
-  font-weight:600;
-  line-height:1;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;font-size:2rem;line-height:1.2;
+  color:var(--olive);
 }
-.cd-box small{
-  font-size:.56rem;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--champagne);
+.cd span{
+  font-family:'Montserrat',sans-serif;
+  font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
+}
+.caption{
+  font-family:'Montserrat',sans-serif;
+  font-size:.85rem;letter-spacing:.05em;
+  margin-top:20px;
 }
 .see-you{
   font-family:'Great Vibes',cursive;
-  font-size:clamp(2.6rem,8vw,4rem);
-  color:var(--sage-dark);
-  margin-top:26px;
-  line-height:1.2;
+  font-size:3rem;color:var(--sage);
+  margin-top:28px;
 }
 
-/* ---------- MUSIC BUTTON ---------- */
-.music-btn{
-  position:fixed;
-  top:14px;
-  right:14px;
-  z-index:50;
-  display:none;
-  font-family:'Montserrat',sans-serif;
-  font-size:.6rem;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  padding:8px 12px;
-  border-radius:30px;
-  border:1px solid var(--gold);
-  background:rgba(47,58,40,.6);
-  color:var(--cream);
-  cursor:pointer;
-}
-body.is-open .music-btn{display:block}
-
-@media (prefers-reduced-motion:reduce){
-  *{transition:none !important;animation:none !important}
+@media (max-width:480px){
+  .title{font-size:2.8rem}
+  .script{font-size:3rem}
+  .parent{font-size:2rem}
+  .verse{font-size:2.3rem}
 }
 </style>
 </head>
 <body>
 
-<button class="music-btn" id="musicBtn">Pause music</button>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button id="musicBtn" class="music-btn" type="button">Play music</button>
+<div id="petals"></div>
 
-<!-- 1. COVER (ENVELOPE) -->
-<section class="cover" id="cover" role="button" tabindex="0" aria-label="Open the invitation">
-  <div class="cover-layer cover-base"></div>
-  <div class="cover-layer flap"></div>
-  <div class="seal" aria-hidden="true"><span>A</span><span>J</span></div>
-  <p class="hint">Tap the seal to open</p>
+<!-- COVER -->
+<section id="cover" role="button" tabindex="0" aria-label="Tap to open">
+  <div class="tap">Tap to open</div>
 </section>
 
-<!-- 2. WELCOME -->
-<section class="section welcome-bg" id="welcome">
-  <div class="wrap">
-    <p class="script-lg reveal">Welcome to the wedding ceremony of</p>
-    <h1 class="script-name reveal" style="--d:.2s">John Paul</h1>
-    <p class="amp reveal" style="--d:.35s">&amp;</p>
-    <h1 class="script-name reveal" style="--d:.5s">Apple Mhe</h1>
+<!-- WELCOME -->
+<section id="welcome">
+  <div class="wrap seq" data-seq="4">
+    <p class="lead rv">Welcome to the wedding ceremony of</p>
+    <p class="script rv">John Paul</p>
+    <p class="amp rv">&amp;</p>
+    <p class="script rv">Apple Mhe</p>
   </div>
 </section>
 
-<!-- 3. PARENTS + REQUEST -->
-<section class="section paper" id="parents">
-  <div class="wrap">
-    <p class="script-md reveal">With the love and support of our parents</p>
-    <div class="rule reveal"></div>
-    <p class="parents-line reveal" style="--d:.1s">Mr. Rodolfo Reanzares <span class="amp-sm">&amp;</span> Mrs. Jocelyn Reanzares</p>
-    <p class="parents-line reveal" style="--d:.2s">Mr. Eduardo Nollora (+) <span class="amp-sm">&amp;</span> Mrs. Marichu Nollora</p>
-    <div class="rule reveal"></div>
-    <p class="eyebrow reveal">The Invitation</p>
-    <h2 class="request reveal" style="--d:.1s">Request the honor of your presence</h2>
-    <p class="request-body reveal" style="--d:.2s">to witness and to celebrate with us as we exchange our marriage vows</p>
-    <p class="script-sm reveal" style="--d:.3s">John Paul &amp; Apple Mhe</p>
+<!-- PARENTS -->
+<section id="parents" class="sec">
+  <div class="wrap seq" data-seq="1.2">
+    <p class="lead rv">With the love and support of our parents</p>
+    <p class="parent rv" style="margin-top:22px">Mr. Rodolfo Reanzares</p>
+    <p class="p-amp rv">&amp;</p>
+    <p class="parent rv">Mrs. Jocelyn Reanzares</p>
+    <p class="parent rv" style="margin-top:28px">Mr. Eduardo Nollora (+)</p>
+    <p class="p-amp rv">&amp;</p>
+    <p class="parent rv">Mrs. Marichu Nollora</p>
   </div>
 </section>
 
-<!-- 4. DATE (SCRATCH TO REVEAL) -->
-<section class="section" id="date">
-  <div class="wrap">
-    <p class="eyebrow reveal">Mark your calendar</p>
-    <h2 class="title reveal">The Date</h2>
-    <div class="rule reveal"></div>
-
-    <div class="date-boxes reveal">
-      <div class="scratch"><span class="scratch-text">January</span><canvas></canvas></div>
-      <div class="scratch"><span class="scratch-text">9</span><canvas></canvas></div>
-      <div class="scratch"><span class="scratch-text">2027</span><canvas></canvas></div>
-    </div>
-
-    <p class="scratch-note" id="scratchNote">Scratch each box to reveal the date</p>
-    <p class="time-line" id="timeLine">7:00 A.M.</p>
-    <img class="date-photo" id="datePhoto" src="images/couple.jpeg" alt="John Paul and Apple" onerror="this.remove()" />
+<!-- REQUEST -->
+<section id="request" class="sec">
+  <div class="wrap seq" data-seq="1.2">
+    <p class="req rv">Request the honor of your presence</p>
+    <p class="lead rv">to witness and to celebrate with us as we exchange our marriage vows</p>
+    <p class="script rv" style="margin-top:22px">John Paul</p>
+    <p class="amp rv">&amp;</p>
+    <p class="script rv">Apple Mhe</p>
   </div>
 </section>
 
-<!-- 5. CEREMONY & RECEPTION -->
-<section class="section paper" id="ceremony">
-  <div class="wrap">
-    <img class="section-img reveal" src="images/reception.jpg" alt="" onerror="this.remove()" />
-    <p class="eyebrow reveal">Where &amp; When</p>
-    <h2 class="title reveal">Ceremony &amp; Reception</h2>
-    <div class="rule reveal"></div>
+<!-- COUPLE PHOTO -->
+<section id="couple" class="sec">
+  <img class="rv couple" src="images/couple.jpeg" alt="John Paul and Apple Mhe" onerror="this.remove()">
+</section>
 
-    <div class="card reveal">
-      <img class="card-img" src="images/church.jpg" alt="St. Ignatius of Loyola Parish Church" onerror="this.remove()" />
-      <div class="card-body">
-        <p class="card-label">The Ceremony</p>
-        <p class="card-main">Saturday, January 9, 2027</p>
-        <p class="card-sub"><strong>7:00 A.M.</strong></p>
-        <p class="card-sub" style="margin-top:8px">St. Ignatius of Loyola Parish Church<br>Poblacion Torrijos, Marinduque</p>
-        <iframe class="map" loading="lazy" title="Map of St. Ignatius of Loyola Parish Church"
-          src="https://www.google.com/maps?q=St.+Ignatius+of+Loyola+Parish+Church+Poblacion+Torrijos+Marinduque&amp;output=embed"></iframe>
-        <a class="btn" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&amp;query=St.+Ignatius+of+Loyola+Parish+Church+Poblacion+Torrijos+Marinduque">View map</a>
+<!-- DATE -->
+<section id="date" class="sec">
+  <div class="wrap seq" data-seq="0.8">
+    <p class="eyebrow rv">Mark your calendar</p>
+    <h2 class="title rv">The Date</h2>
+    <div class="scratch-row rv">
+      <div class="scratch-card">
+        <span class="scratch-text">January</span>
+        <canvas data-src="images/scratch1.jpg"></canvas>
+      </div>
+      <div class="scratch-card">
+        <span class="scratch-text">9</span>
+        <canvas data-src="images/scratch2.jpg"></canvas>
+      </div>
+      <div class="scratch-card">
+        <span class="scratch-text">2027</span>
+        <canvas data-src="images/scratch3.jpg"></canvas>
       </div>
     </div>
+    <p class="note" id="scratchNote">Scratch each box to reveal the date</p>
+    <p class="time rv manual" id="timeLine">7:00 A.M.</p>
+  </div>
+</section>
 
-    <div class="card reveal">
-      <div class="card-body">
-        <p class="card-label">The Reception</p>
-        <p class="card-main">To follow</p>
-        <p class="card-sub" style="margin-top:8px">Sibuyao Covered Court<br>Barangay Sibuyao, Torrijos, Marinduque</p>
-        <iframe class="map" loading="lazy" title="Map of Sibuyao Covered Court"
-          src="https://www.google.com/maps?q=Sibuyao+Covered+Court+Barangay+Sibuyao+Torrijos+Marinduque&amp;output=embed"></iframe>
-        <a class="btn" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&amp;query=Sibuyao+Covered+Court+Barangay+Sibuyao+Torrijos+Marinduque">View map</a>
-      </div>
+<!-- CEREMONY & RECEPTION -->
+<section id="ceremony" class="sec flush bgphoto" style="--bg:url('images/reception.jpg')">
+  <img class="band rv" src="images/reception.jpg" alt="" onerror="this.remove()">
+  <div class="wrap seq" data-seq="0.8">
+    <p class="eyebrow rv">Where &amp; When</p>
+    <h2 class="title rv">Ceremony &amp; Reception</h2>
+
+    <div class="card rv">
+      <img class="card-img" src="images/church.jpg" alt="" onerror="this.remove()">
+      <h3 class="card-title">The Ceremony</h3>
+      <p class="info">Saturday, January 9, 2027<br>7:00 A.M.<br>St. Ignatius of Loyola Parish Church<br>Poblacion Torrijos, Marinduque</p>
+      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=St.+Ignatius+of+Loyola+Parish+Church+Poblacion+Torrijos+Marinduque&amp;output=embed"></iframe>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Ignatius+of+Loyola+Parish+Church+Poblacion+Torrijos+Marinduque" target="_blank" rel="noopener">View map</a>
+    </div>
+
+    <div class="card rv">
+      <h3 class="card-title">The Reception</h3>
+      <p class="info">To follow<br>Sibuyao Covered Court<br>Barangay Sibuyao, Torrijos, Marinduque</p>
+      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Sibuyao+Covered+Court+Barangay+Sibuyao+Torrijos+Marinduque&amp;output=embed"></iframe>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sibuyao+Covered+Court+Barangay+Sibuyao+Torrijos+Marinduque" target="_blank" rel="noopener">View map</a>
     </div>
   </div>
 </section>
 
-<!-- 6. VERSE (FULL SCREEN) -->
-<section class="section verse" id="verse">
-  <img class="verse-img reveal" src="images/bible.jpg" alt="Holy Bible" onerror="this.remove()" />
-  <p class="verse-text reveal" style="--d:.2s">"I have found the one whom my soul loves."</p>
-  <p class="verse-ref reveal" style="--d:.4s">Song of Solomon 3:4</p>
-</section>
-
-<!-- 7. OUR MOMENTS (PHOTO STORY) -->
-<section class="section paper" id="moments">
-  <div class="wrap">
-    <p class="eyebrow reveal">Our Story</p>
-    <h2 class="title reveal">Our Moments</h2>
-    <div class="rule reveal"></div>
-
-    <img class="story-img reveal" src="images/gallery1.jpg" alt="Our moment 1" loading="lazy" onerror="this.remove()" />
-    <img class="story-img reveal" src="images/gallery3.jpg" alt="Our moment 2" loading="lazy" onerror="this.remove()" />
-    <img class="story-img reveal" src="images/gallery4.jpg" alt="Our moment 3" loading="lazy" onerror="this.remove()" />
-    <img class="story-img reveal" src="images/gallery5.jpg" alt="Our moment 4" loading="lazy" onerror="this.remove()" />
-    <img class="story-img reveal" src="images/gallery6.jpg" alt="Our moment 5" loading="lazy" onerror="this.remove()" />
+<!-- VERSE -->
+<section id="verse" class="sec flush bgphoto dark" style="--bg:url('images/bible.jpg')">
+  <img class="band rv" src="images/bible.jpg" alt="" onerror="this.remove()">
+  <div class="wrap seq" data-seq="1.2">
+    <h2 class="plain-title rv" style="color:#ffffff">Our Bible Verse</h2>
+    <p class="verse rv">I have found the one whom my soul loves.</p>
+    <p class="ref rv">Song of Solomon 3:4</p>
   </div>
 </section>
 
-<!-- 8. ATTIRE -->
-<section class="section" id="attire">
-  <div class="wrap">
-    <p class="eyebrow reveal">Dress Code</p>
-    <h2 class="title reveal">Attire</h2>
-    <div class="rule reveal"></div>
-
-    <div class="attire-list reveal">
-      <p class="kicker" style="margin-top:0">Formal Attire</p>
-      <p><strong>Ninong:</strong> Beige or Cream Barong/Suit&amp;Tie</p>
-      <p><strong>Ninang:</strong> Champagne Beige Gown</p>
-      <p><strong>For Guest:</strong> Semi Formal</p>
-    </div>
-
-    <p class="kicker reveal">Color Palette</p>
-    <div class="swatches reveal" id="swatches"></div>
-    <div class="swatch-info reveal">
-      <p class="sw-name" id="swName">Tap a color</p>
-      <p class="sw-meaning" id="swMeaning">Tap any color to see its name and what it symbolizes in a wedding.</p>
-    </div>
-
-    <div class="reveal">
-      <span class="no-white">STRICTLY NO WEARING WHITE</span>
-    </div>
+<!-- OUR MOMENTS -->
+<section id="moments" class="sec">
+  <div class="wrap seq" data-seq="0.8">
+    <p class="eyebrow rv">Our Story</p>
+    <h2 class="title rv">Our Moments</h2>
+  </div>
+  <div class="wrap" style="padding-top:20px">
+    <img class="rv photo" src="images/gallery1.jpg" alt="" onerror="this.remove()">
+    <img class="rv photo" src="images/gallery3.jpg" alt="" onerror="this.remove()">
+    <img class="rv photo" src="images/gallery4.jpg" alt="" onerror="this.remove()">
+    <img class="rv photo" src="images/gallery5.jpg" alt="" onerror="this.remove()">
+    <img class="rv photo" src="images/gallery6.jpg" alt="" onerror="this.remove()">
   </div>
 </section>
 
-<!-- 9. PRINCIPAL SPONSORS -->
-<section class="section paper" id="principal">
-  <div class="wrap">
-    <img class="section-img reveal" src="images/principal.jpg" alt="" onerror="this.remove()" />
-    <p class="eyebrow reveal">Honored Guests</p>
-    <h2 class="title reveal">Principal Sponsors</h2>
-    <div class="rule reveal"></div>
-    <ul class="script-list stagger">
-      <li class="reveal">Mr. Allan P. Retardo</li>
-      <li class="reveal">Mr. Jaime F. Ricahuerta</li>
-      <li class="reveal">Mr. Andres R. Cruzado</li>
-      <li class="reveal">Mr. Raul F. Reanzares</li>
-      <li class="reveal">Mr. Nelson B. Tolentino</li>
-      <li class="reveal">Mr. Leonardo P. Pimentel</li>
-      <li class="reveal">Mrs. Jovita M. Quinto</li>
-      <li class="reveal">Mrs. Anesia R. Grimaldo</li>
-      <li class="reveal">Mrs. Flordeliza F. Frias</li>
-      <li class="reveal">Mrs. Annabelle V. Penaflor</li>
-      <li class="reveal">Mrs. Marilyn R. Ferrer</li>
-      <li class="reveal">Mrs. Angie R. Ricahuerta</li>
-    </ul>
-  </div>
-</section>
+<!-- ATTIRE -->
+<section id="attire" class="sec">
+  <div class="wrap seq" data-seq="0.8">
+    <p class="eyebrow rv">Dress Code</p>
+    <h2 class="title rv">Attire</h2>
+    <p class="formal rv">Formal Attire</p>
+    <p class="dress-line rv">Ninong: Beige or Cream Barong/Suit&amp;Tie</p>
+    <p class="dress-line rv">Ninang: Champagne Beige Gown</p>
+    <p class="dress-line rv">For Guest: Semi Formal</p>
 
-<!-- 10. ENTOURAGE -->
-<section class="section" id="entourage">
-  <div class="wrap">
-    <img class="section-img reveal" src="images/entourage.jpg" alt="" onerror="this.remove()" />
-    <p class="eyebrow reveal">Our Entourage</p>
-    <h2 class="title reveal">Entourage</h2>
-    <div class="rule reveal"></div>
+    <p class="formal rv" style="margin-top:34px">Color Palette</p>
+    <div class="swatches rv">
+      <button class="swatch" type="button" style="background:#6b7a2e" data-name="Olive Green" data-note="Peace and new beginnings. Olive branches have long symbolized peace, renewal, and hope for a life together."></button>
+      <button class="swatch" type="button" style="background:#9bb487" data-name="Light Sage Green" data-note="Calm, growth, and fresh starts. It reflects healing, harmony, and a gentle, hopeful beginning for the couple."></button>
+      <button class="swatch" type="button" style="background:#7d8c6e" data-name="Sage Gray" data-note="Timeless and grounded. It stands for steady, enduring love and quiet, understated elegance."></button>
+      <button class="swatch" type="button" style="background:#8a8a8a" data-name="Gray" data-note="Balance and sophistication. Gray represents a steady, lasting commitment and refined, modern elegance."></button>
+      <button class="swatch" type="button" style="background:#e6c9a0" data-name="Champagne Beige" data-note="Warmth and celebration. Champagne tones suggest gentle luxury, joy, and the glow of a festive occasion."></button>
+    </div>
+    <p class="swatch-name rv" id="swatchName"></p>
+    <p class="swatch-note rv" id="swatchNote">Tap a color to see its meaning.</p>
 
-    <div class="group reveal">
-      <p class="kicker">Best Man</p>
-      <p class="names">Joshua P. Reanzares</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Maid of Honor</p>
-      <p class="names">Abegail L. Balahan</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Groom's Men</p>
-      <p class="names">John Joseph R. Nollora<br>John Pol B. Ricahuerta<br>Eldren P. Apostol</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Bride's Maids</p>
-      <p class="names">Jenivie N. Revilloza<br>Magielyn P. Retardo<br>Khristine M. Lumalang</p>
+    <div class="rv" style="margin-top:20px">
+      <span class="gold-box">STRICTLY NO WEARING WHITE</span>
     </div>
   </div>
 </section>
 
-<!-- 11. SECONDARY SPONSORS -->
-<section class="section paper" id="secondary">
-  <div class="wrap">
-    <img class="section-img reveal" src="images/secondary.jpg" alt="" onerror="this.remove()" />
-    <p class="eyebrow reveal">Special Roles</p>
-    <h2 class="title reveal">Secondary Sponsors</h2>
-    <div class="rule reveal"></div>
-
-    <div class="group reveal">
-      <p class="kicker">Candle</p>
-      <p class="names small">Trisha Jean P. Reanzares<br>Rodolfo Jr .P. Reanzares</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Viel</p>
-      <p class="names small">Elma R. Nollora<br>Nolan R. Nollora</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Cord</p>
-      <p class="names small">Jessa P. Ampeloquio<br>John Patrick Quinto</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Ring Bearer</p>
-      <p class="names small">Justine Brylle L. Togonan</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Coin Bearer</p>
-      <p class="names small">Khian Jhay P. Pimentel</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Bible Bearer</p>
-      <p class="names small">Rain R. Bombita</p>
-    </div>
-    <div class="group reveal">
-      <p class="kicker">Flower Girls</p>
-      <p class="names small">Cylyn Miel F. Frivaldo<br>Mhieharah May A. Reanzares</p>
-    </div>
+<!-- PRINCIPAL SPONSORS -->
+<section id="principal" class="sec flush bgphoto" style="--bg:url('images/principal.jpg')">
+  <img class="band rv" src="images/principal.jpg" alt="" onerror="this.remove()">
+  <div class="wrap seq" data-seq="0.25">
+    <p class="eyebrow rv">Honored Guests</p>
+    <h2 class="title rv">Principal Sponsors</h2>
+    <p class="sponsor rv">Mr. Allan P. Retardo</p>
+    <p class="sponsor rv">Mr. Jaime F. Ricahuerta</p>
+    <p class="sponsor rv">Mr. Andres R. Cruzado</p>
+    <p class="sponsor rv">Mr. Raul F. Reanzares</p>
+    <p class="sponsor rv">Mr. Nelson B. Tolentino</p>
+    <p class="sponsor rv">Mr. Leonardo P. Pimentel</p>
+    <p class="sponsor rv">Mrs. Jovita M. Quinto</p>
+    <p class="sponsor rv">Mrs. Anesia R. Grimaldo</p>
+    <p class="sponsor rv">Mrs. Flordeliza F. Frias</p>
+    <p class="sponsor rv">Mrs. Annabelle V. Penaflor</p>
+    <p class="sponsor rv">Mrs. Marilyn R. Ferrer</p>
+    <p class="sponsor rv">Mrs. Angie R. Ricahuerta</p>
   </div>
 </section>
 
-<!-- 12. GIFT GUIDE -->
-<section class="section" id="gift">
-  <div class="wrap">
-    <img class="section-img reveal" src="images/giftguide.jpg" alt="" onerror="this.remove()" />
-    <p class="eyebrow reveal">With Love</p>
-    <h2 class="title reveal">Gift Guide</h2>
-    <div class="rule reveal"></div>
-    <p class="gift-text reveal">With all that we have, we've been truly blessed. Your presence and prayers are all that we requested. But if you desire to give nonetheless, monetary gift is one we requested.</p>
+<!-- ENTOURAGE -->
+<section id="entourage" class="sec flush bgphoto" style="--bg:url('images/entourage.jpg')">
+  <img class="band rv" src="images/entourage.jpg" alt="" onerror="this.remove()">
+  <div class="wrap seq" data-seq="0.4">
+    <p class="eyebrow rv">Our Entourage</p>
+    <h2 class="title rv">Entourage</h2>
+    <p class="role rv">Best Man</p>
+    <p class="person rv">Joshua P. Reanzares</p>
+    <p class="role rv">Maid of Honor</p>
+    <p class="person rv">Abegail L. Balahan</p>
+    <p class="role rv">Groom's Men</p>
+    <p class="person rv">John Joseph R. Nollora</p>
+    <p class="person rv">John Pol B. Ricahuerta</p>
+    <p class="person rv">Eldren P. Apostol</p>
+    <p class="role rv">Bride's Maids</p>
+    <p class="person rv">Jenivie N. Revilloza</p>
+    <p class="person rv">Magielyn P. Retardo</p>
+    <p class="person rv">Khristine M. Lumalang</p>
   </div>
 </section>
 
-<!-- 13. COUNTDOWN -->
-<section class="section paper" id="countdown">
-  <div class="wrap">
-    <p class="eyebrow reveal">Until We Say "I Do"</p>
-    <h2 class="title reveal">Countdown</h2>
-    <div class="rule reveal"></div>
-
-    <div class="countdown reveal">
-      <div class="cd-box"><b id="cdDays">00</b><small>Days</small></div>
-      <div class="cd-box"><b id="cdHours">00</b><small>Hours</small></div>
-      <div class="cd-box"><b id="cdMins">00</b><small>Minutes</small></div>
-      <div class="cd-box"><b id="cdSecs">00</b><small>Seconds</small></div>
-    </div>
-
-    <p class="card-sub reveal">Saturday, January 9, 2027 · 7:00 A.M.</p>
-
-    <div class="reveal" style="margin-top:20px">
-      <button class="btn btn-solid" id="calBtn">Add to Calendar</button>
-    </div>
-
-    <p class="see-you reveal">See you there!</p>
+<!-- SECONDARY SPONSORS -->
+<section id="secondary" class="sec flush bgphoto" style="--bg:url('images/secondary.jpg')">
+  <img class="band rv" src="images/secondary.jpg" alt="" onerror="this.remove()">
+  <div class="wrap seq" data-seq="0.4">
+    <p class="eyebrow rv">Special Roles</p>
+    <h2 class="title rv">Secondary Sponsors</h2>
+    <p class="role rv">Candle</p>
+    <p class="person rv">Trisha Jean P. Reanzares</p>
+    <p class="person rv">Rodolfo Jr .P. Reanzares</p>
+    <p class="role rv">Viel</p>
+    <p class="person rv">Elma R. Nollora</p>
+    <p class="person rv">Nolan R. Nollora</p>
+    <p class="role rv">Cord</p>
+    <p class="person rv">Jessa P. Ampeloquio</p>
+    <p class="person rv">John Patrick Quinto</p>
+    <p class="role rv">Ring Bearer</p>
+    <p class="person rv">Justine Brylle L. Togonan</p>
+    <p class="role rv">Coin Bearer</p>
+    <p class="person rv">Khian Jhay P. Pimentel</p>
+    <p class="role rv">Bible Bearer</p>
+    <p class="person rv">Rain R. Bombita</p>
+    <p class="role rv">Flower Girls</p>
+    <p class="person rv">Cylyn Miel F. Frivaldo</p>
+    <p class="person rv">Mhieharah May A. Reanzares</p>
   </div>
 </section>
 
-<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<!-- GIFT GUIDE -->
+<section id="gift" class="sec flush bgphoto" style="--bg:url('images/giftguide.jpg')">
+  <img class="band rv" src="images/giftguide.jpg" alt="" onerror="this.remove()">
+  <div class="wrap seq" data-seq="1.2">
+    <p class="eyebrow rv">With Love</p>
+    <h2 class="title rv">Gift Guide</h2>
+    <p class="gift rv">With all that we have, we've been truly blessed. Your presence and prayers are all that we requested. But if you desire to give nonetheless, monetary gift is one we requested.</p>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="sec">
+  <div class="wrap seq" data-seq="0.8">
+    <p class="eyebrow rv">Until We Say "I Do"</p>
+    <h2 class="title rv">Countdown</h2>
+    <div class="cd-grid rv">
+      <div class="cd"><b id="cd-d">--</b><span>Days</span></div>
+      <div class="cd"><b id="cd-h">--</b><span>Hours</span></div>
+      <div class="cd"><b id="cd-m">--</b><span>Minutes</span></div>
+      <div class="cd"><b id="cd-s">--</b><span>Seconds</span></div>
+    </div>
+    <p class="caption rv">Saturday, January 9, 2027 &middot; 7:00 A.M.</p>
+    <div class="rv">
+      <button class="btn" id="icsBtn" type="button">Add to Calendar</button>
+    </div>
+    <p class="see-you rv">See you there!</p>
+  </div>
+</section>
 
 <script>
-(function(){
+/* ---------- Music ---------- */
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+function syncMusic(){
+  musicBtn.textContent = bgm.paused ? 'Play music' : 'Pause music';
+}
+bgm.addEventListener('play', syncMusic);
+bgm.addEventListener('pause', syncMusic);
+musicBtn.addEventListener('click', () => {
+  if (bgm.paused) { bgm.play().catch(()=>{}); } else { bgm.pause(); }
+});
 
-  /* ---------- MUSIC ---------- */
-  const music = document.getElementById('music');
-  const musicBtn = document.getElementById('musicBtn');
-  music.volume = 0.7;
-  let playing = false;
+/* ---------- Cover and petals ---------- */
+const cover = document.getElementById('cover');
+let opened = false;
 
-  function syncMusicBtn(){
-    musicBtn.textContent = playing ? 'Pause music' : 'Play music';
+function spawnPetals(){
+  const box = document.getElementById('petals');
+  const colors = ['#e6c9a0','#f3e7cf','#9bb487','#d9b98a','#f7efdf'];
+  for (let i = 0; i < 44; i++){
+    const p = document.createElement('span');
+    p.className = 'petal';
+    const s = 10 + Math.random() * 10;
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.width = s + 'px';
+    p.style.height = (s * 1.4) + 'px';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (3.5 + Math.random() * 2.5) + 's';
+    p.style.animationDelay = (Math.random() * 1.2) + 's';
+    p.style.setProperty('--dx', ((Math.random() - 0.5) * 160) + 'px');
+    box.appendChild(p);
   }
-  function playMusic(){
-    const p = music.play();
-    if (p && p.then){
-      p.then(()=>{ playing = true; syncMusicBtn(); })
-       .catch(()=>{ playing = false; syncMusicBtn(); });
+  setTimeout(() => box.remove(), 8000);
+}
+
+function openInvite(){
+  if (opened) return;
+  opened = true;
+  bgm.play().catch(()=>{});
+  spawnPetals();
+  setTimeout(() => cover.classList.add('gone'), 1500);
+  setTimeout(() => document.getElementById('welcome').scrollIntoView({ behavior: 'smooth' }), 2300);
+}
+cover.addEventListener('click', openInvite);
+cover.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInvite(); }
+});
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    if (el.classList.contains('seq')){
+      const step = parseFloat(el.dataset.seq) || 0.8;
+      el.querySelectorAll('.rv:not(.manual)').forEach((c, i) => {
+        c.style.transitionDelay = (i * step) + 's';
+        c.classList.add('in');
+      });
+    } else {
+      el.classList.add('in');
     }
-  }
-  musicBtn.addEventListener('click', ()=>{
-    if (playing){ music.pause(); playing = false; syncMusicBtn(); }
-    else { playMusic(); }
+    io.unobserve(el);
   });
+}, { threshold: 0.08 });
 
-  /* ---------- STAGGERED LINES (one after another) ---------- */
-  document.querySelectorAll('.stagger').forEach(list=>{
-    Array.from(list.children).forEach((child, i)=>{
-      child.style.setProperty('--d', (i * 0.12) + 's');
-    });
-  });
+document.querySelectorAll('.seq').forEach(s => io.observe(s));
+document.querySelectorAll('.rv:not(.manual)').forEach(el => {
+  if (!el.closest('.seq')) io.observe(el);
+});
 
-  /* ---------- ENVELOPE OPENING ---------- */
-  const cover = document.getElementById('cover');
-  let opened = false;
+/* ---------- Scratch cards ---------- */
+const scratched = new Set();
 
-  function openInvitation(){
-    if (opened) return;
-    opened = true;
-    cover.classList.add('opened');          // seal fades, flap lifts
-    document.body.classList.add('is-open'); // shows music button
-    playMusic();                            // music starts
-    setTimeout(()=> cover.classList.add('gone'), 1500);   // cover dissolves
-    setTimeout(()=> {
-      document.getElementById('welcome').scrollIntoView({behavior:'smooth', block:'start'});
-    }, 2300);                               // smooth scroll to welcome
-  }
-  cover.addEventListener('click', openInvitation);
-  cover.addEventListener('keydown', (e)=>{
-    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInvitation(); }
-  });
+function allRevealed(){
+  document.getElementById('scratchNote').classList.add('hide');
+  const t = document.getElementById('timeLine');
+  t.style.transitionDelay = '0.6s';
+  t.classList.add('in');
+}
 
-  /* ---------- REVEAL ON SCROLL ---------- */
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(en=>{
-      if (en.isIntersecting){
-        en.target.classList.add('in');
-        io.unobserve(en.target);
-      }
-    });
-  }, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+function initScratch(c, idx){
+  const card = c.parentElement;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  const img = new Image();
+  let done = false, drawing = false, last = null;
 
-  /* ---------- SCRATCH-TO-REVEAL DATE ---------- */
-  const scratchBoxes = Array.from(document.querySelectorAll('.scratch'));
-  const scratchNote = document.getElementById('scratchNote');
-  const timeLine = document.getElementById('timeLine');
-  const datePhoto = document.getElementById('datePhoto');
-  let revealedCount = 0;
-
-  function setupScratch(box){
-    const canvas = box.querySelector('canvas');
-    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+  function paint(){
+    const r = c.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = box.clientWidth;
-    const h = box.clientHeight;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // Gold foil
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#f4e6c0');
-    g.addColorStop(0.5, '#c9a24a');
-    g.addColorStop(1, '#eedba9');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-
-    // Foil shimmer lines
-    ctx.strokeStyle = 'rgba(255,255,255,.22)';
-    ctx.lineWidth = 1;
-    for (let x = -h; x < w; x += 8){
-      ctx.beginPath();
-      ctx.moveTo(x, h);
-      ctx.lineTo(x + h, 0);
-      ctx.stroke();
+    c.width = Math.max(1, Math.round(r.width * dpr));
+    c.height = Math.max(1, Math.round(r.height * dpr));
+    const W = c.width, H = c.height;
+    ctx.globalCompositeOperation = 'source-over';
+    if (img.naturalWidth){
+      const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#f4e6c0');
+      g.addColorStop(0.5, '#c9a24a');
+      g.addColorStop(1, '#eedba9');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(107,122,46,0.85)';
+      ctx.font = Math.round(H * 0.1) + "px 'Montserrat', sans-serif";
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SCRATCH', W / 2, H / 2);
     }
+  }
 
-    // Label
-    ctx.fillStyle = 'rgba(79,94,67,.9)';
-    ctx.font = '600 11px Montserrat, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('SCRATCH', w / 2, h / 2);
-
-    let drawing = false;
-    let last = null;
-    let done = false;
-
-    function pos(e){
-      const r = canvas.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
-    }
-
-    function scratchTo(p){
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.strokeStyle = '#000';
-      ctx.fillStyle = '#000';
-      ctx.lineWidth = 26;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      if (!last){
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 13, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.moveTo(last.x, last.y);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      }
-      last = p;
-    }
-
-    function checkReveal(){
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let cleared = 0, total = 0;
-      for (let i = 3; i < data.length; i += 16){
-        total++;
-        if (data[i] < 128) cleared++;
-      }
-      if (cleared / total >= 0.4) reveal();
-    }
-
-    function reveal(){
-      if (done) return;
-      done = true;
-      canvas.classList.add('gone');
-      revealedCount++;
-      if (revealedCount === scratchBoxes.length){
-        scratchNote.style.opacity = 0;
-        timeLine.classList.add('show');
-        datePhoto.classList.add('show');
-      }
-    }
-
-    canvas.addEventListener('pointerdown', (e)=>{
-      if (done) return;
-      drawing = true;
-      last = null;
-      canvas.setPointerCapture(e.pointerId);
-      scratchTo(pos(e));
-    });
-    canvas.addEventListener('pointermove', (e)=>{
-      if (!drawing || done) return;
-      scratchTo(pos(e));
-    });
-    const stop = ()=>{
-      if (!drawing) return;
-      drawing = false;
-      last = null;
-      checkReveal();
+  function pos(e){
+    const r = c.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * c.width / r.width,
+      y: (e.clientY - r.top) * c.height / r.height
     };
-    canvas.addEventListener('pointerup', stop);
-    canvas.addEventListener('pointercancel', stop);
   }
 
-  scratchBoxes.forEach(setupScratch);
+  function cut(p){
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(c.width, c.height) * 0.09;
+    ctx.beginPath();
+    const from = last || p;
+    ctx.moveTo(from.x, from.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    last = p;
+  }
 
-  /* ---------- ATTIRE SWATCHES ---------- */
-  const palette = [
-    { name:'Olive Green', hex:'#6b7a2e',
-      meaning:'Peace and new beginnings. Olive branches have long symbolized peace, renewal, and hope for a life together.' },
-    { name:'Light Sage Green', hex:'#9bb487',
-      meaning:'Calm, growth, and fresh starts. It reflects healing, harmony, and a gentle, hopeful beginning for the couple.' },
-    { name:'Sage Gray', hex:'#7d8c6e',
-      meaning:'Timeless and grounded. It stands for steady, enduring love and quiet, understated elegance.' },
-    { name:'Gray', hex:'#8a8a8a',
-      meaning:'Balance and sophistication. Gray represents a steady, lasting commitment and refined, modern elegance.' },
-    { name:'Champagne Beige', hex:'#e6c9a0',
-      meaning:'Warmth and celebration. Champagne tones suggest gentle luxury, joy, and the glow of a festive occasion.' }
+  function check(){
+    if (done) return;
+    const data = ctx.getImageData(0, 0, c.width, c.height).data;
+    let clear = 0, total = 0;
+    for (let i = 3; i < data.length; i += 16){
+      total++;
+      if (data[i] < 128) clear++;
+    }
+    if (total && clear / total >= 0.4){
+      done = true;
+      c.style.pointerEvents = 'none';
+      c.style.transition = 'opacity 0.8s ease';
+      c.style.opacity = '0';
+      card.classList.add('revealed');
+      scratched.add(idx);
+      if (scratched.size === 3) allRevealed();
+    }
+  }
+
+  c.addEventListener('pointerdown', e => {
+    if (done) return;
+    drawing = true;
+    last = null;
+    c.setPointerCapture(e.pointerId);
+    cut(pos(e));
+  });
+  c.addEventListener('pointermove', e => {
+    if (!drawing || done) return;
+    cut(pos(e));
+  });
+  const end = () => {
+    if (!drawing) return;
+    drawing = false;
+    last = null;
+    check();
+  };
+  c.addEventListener('pointerup', end);
+  c.addEventListener('pointercancel', end);
+
+  img.onload = paint;
+  img.onerror = paint;
+  img.src = c.dataset.src;
+}
+
+document.querySelectorAll('.scratch-card canvas').forEach((c, i) => initScratch(c, i));
+
+/* ---------- Attire swatches ---------- */
+document.querySelectorAll('.swatch').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('swatchName').textContent = b.dataset.name;
+    document.getElementById('swatchNote').textContent = b.dataset.note;
+  });
+});
+
+/* ---------- Countdown ---------- */
+const target = new Date("2027-01-09T07:00:00+08:00");
+const pad = n => String(n).padStart(2, '0');
+function tick(){
+  const diff = Math.max(0, target - new Date());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-d').textContent = pad(d);
+  document.getElementById('cd-h').textContent = pad(h);
+  document.getElementById('cd-m').textContent = pad(m);
+  document.getElementById('cd-s').textContent = pad(s);
+}
+tick();
+setInterval(tick, 1000);
+
+/* ---------- Add to Calendar ---------- */
+document.getElementById('icsBtn').addEventListener('click', () => {
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Invitation//EN',
+    'BEGIN:VEVENT',
+    'UID:ampul-apple-wedding-2027@invitation',
+    'DTSTAMP:20261201T000000Z',
+    'DTSTART:20270108T230000Z',
+    'DTEND:20270109T030000Z',
+    'SUMMARY:Wedding of John Paul & Apple Mhe',
+    'LOCATION:St. Ignatius of Loyola Parish Church\\, Poblacion Torrijos\\, Marinduque',
+    'END:VEVENT',
+    'END:VCALENDAR'
   ];
-
-  const swatchesEl = document.getElementById('swatches');
-  const swName = document.getElementById('swName');
-  const swMeaning = document.getElementById('swMeaning');
-
-  palette.forEach((c)=>{
-    const b = document.createElement('button');
-    b.className = 'swatch';
-    b.style.setProperty('--c', c.hex);
-    b.setAttribute('aria-label', c.name);
-    b.addEventListener('click', ()=>{
-      Array.from(swatchesEl.children).forEach(s => s.classList.remove('on'));
-      b.classList.add('on');
-      swName.textContent = c.name;
-      swMeaning.textContent = c.meaning;
-    });
-    swatchesEl.appendChild(b);
-  });
-
-  /* ---------- COUNTDOWN ---------- */
-  const wedding = new Date("2027-01-09T07:00:00+08:00");
-  const cdDays = document.getElementById('cdDays');
-  const cdHours = document.getElementById('cdHours');
-  const cdMins = document.getElementById('cdMins');
-  const cdSecs = document.getElementById('cdSecs');
-  const pad = n => String(n).padStart(2, '0');
-
-  function tickCountdown(){
-    let diff = wedding - new Date();
-    if (diff < 0) diff = 0;
-    cdDays.textContent = pad(Math.floor(diff / 86400000));
-    cdHours.textContent = pad(Math.floor(diff % 86400000 / 3600000));
-    cdMins.textContent = pad(Math.floor(diff % 3600000 / 60000));
-    cdSecs.textContent = pad(Math.floor(diff % 60000 / 1000));
-  }
-  tickCountdown();
-  setInterval(tickCountdown, 1000);
-
-  /* ---------- ADD TO CALENDAR ---------- */
-  document.getElementById('calBtn').addEventListener('click', ()=>{
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Ampul and Apple Wedding//EN',
-      'BEGIN:VEVENT',
-      'UID:ampul-apple-wedding-2027@invitation',
-      'DTSTAMP:20261218T000000Z',
-      'DTSTART:20270108T230000Z',
-      'DTEND:20270109T030000Z',
-      'SUMMARY:Wedding of John Paul & Apple Mhe',
-      'LOCATION:St. Ignatius of Loyola Parish Church\\, Poblacion Torrijos\\, Marinduque',
-      'DESCRIPTION:Saturday, January 9\\, 2027 at 7:00 A.M.',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const blob = new Blob([ics], {type:'text/calendar;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'ampul-apple-wedding.ics';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=> URL.revokeObjectURL(url), 1000);
-  });
-
-})();
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ampul-apple-wedding.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
 </script>
 </body>
 </html>
