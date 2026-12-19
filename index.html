@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,1036 +7,736 @@
 <title>John Paul &amp; Apple Mhe | Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Satisfy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Satisfy&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#faf6ee;
-  --champagne:#e6c9a0;
-  --olive:#6b7a2e;
-  --olive-dark:#3e4a1f;
-  --sage:#6f7d4f;
-  --gold:#b8922f;
-  --gold-light:#d8b56a;
-  --text:#4a4f3a;
-  --gray:#8a8a8a;
+  --cream:#faf6ee; --champagne:#e6c9a0; --olive:#6b7a2e; --olive-dark:#3e4a1f;
+  --sage:#6f7d4f; --gold:#b8922f; --gold-light:#d8b56a; --text:#4a4f3a; --gray:#8a8a8a;
+  --light-sage:#9bb487; --sage-gray:#7d8c6e;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--cream);
-  color:var(--text);
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-size:1.2rem;
-  line-height:1.6;
-  overflow-x:hidden;
-}
-img{display:block;max-width:100%}
-
-/* ---------- Music button ---------- */
-.music-btn{
-  position:fixed;top:14px;right:14px;z-index:100;
-  background:rgba(250,246,238,.92);
-  border:1px solid var(--gold);
-  color:var(--olive);
-  font-family:'Montserrat',sans-serif;
-  font-weight:600;font-size:.7rem;letter-spacing:.1em;
-  padding:8px 14px;border-radius:30px;cursor:pointer;
-}
+html,body{background:var(--cream);color:var(--text);font-family:'Libre Baskerville',Georgia,serif}
+body.locked{overflow:hidden;height:100%}
 
 /* ---------- Cover ---------- */
-#cover{
-  position:relative;
-  height:100vh;height:100dvh;
-  background:#efe5cf url('images/cover-bg.jpg?v=3') center/cover no-repeat;
-  display:flex;align-items:flex-end;justify-content:center;
-  padding-bottom:12vh;
-  cursor:pointer;
-  outline:none;
-}
-.tap{
-  font-family:'Montserrat',sans-serif;
-  font-weight:600;
-  font-size:1.05rem;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--olive-dark);
-  background:rgba(250,246,238,.9);
-  border:1px solid var(--gold);
-  padding:14px 26px;
-  border-radius:40px;
-  animation:pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse{50%{opacity:.6}}
+#cover{position:fixed;inset:0;z-index:50;background:url('images/cover-bg.jpg?v=3') center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh;cursor:pointer}
+#cover.gone{display:none}
+.tap{font-family:'Montserrat',sans-serif;font-weight:600;text-transform:uppercase;color:var(--olive-dark);font-size:20px;letter-spacing:.2em;padding:14px 34px;border:2px solid var(--gold);border-radius:40px;background:rgba(250,246,238,.85)}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity 1.4s ease}
+#flash.on{opacity:1}
 
-/* White fade between cover and welcome */
-#white{
-  position:fixed;inset:0;
-  background:#ffffff;
-  opacity:0;
-  pointer-events:none;
-  z-index:55;
-  transition:opacity 1.4s ease;
-}
-#white.on{opacity:1}
+/* ---------- Music button ---------- */
+#musicBtn{display:none;position:fixed;top:14px;right:14px;z-index:70;background:rgba(250,246,238,.92);border:1px solid var(--gold);color:var(--olive-dark);font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.08em;padding:8px 14px;border-radius:30px;cursor:pointer}
+#musicBtn.show{display:block}
 
-/* ---------- Reveal system ---------- */
-.rv{
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity 1.8s ease, transform 1.8s ease;
-}
-.rv.in{opacity:1;transform:none}
+/* ---------- Generic sections ---------- */
+.sec{min-height:100vh;padding:80px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.inner{width:100%;max-width:640px;margin:0 auto}
+.eyebrow{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
+.title{font-family:'Cinzel',serif;font-weight:600;color:var(--sage);font-size:30px;letter-spacing:.06em;margin-bottom:18px;line-height:1.2}
+.pf{font-family:'Playfair Display',serif;color:var(--sage)}
+.cor{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.5}
+.ph{width:100%;margin:0 auto 26px}
+.pimg{width:100%;height:auto;display:block;border-radius:4px}
+.missing{width:100%;min-height:180px;border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:13px;color:var(--olive-dark);padding:12px;background:rgba(255,255,255,.6)}
 
-/* Photos that fade in as you scroll */
-.scrollfade{
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity 2.5s ease, transform 2.5s ease;
-}
-.scrollfade.in{opacity:1;transform:none}
-
-.time{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:2.2rem;
-  color:var(--olive-dark);
-  margin-top:30px;
-  opacity:0;
-  transition:opacity 1.8s ease;
-}
-.time.in{opacity:1}
-
-/* ---------- Sections ---------- */
-.sec{padding:100px 22px;text-align:center;position:relative}
-.flush{padding:0 0 90px}
-.wrap{max-width:620px;margin:0 auto;padding:0 22px}
-.flush .wrap{padding-top:50px}
-.bgphoto{position:relative;overflow:hidden;isolation:isolate}
-.bgphoto::before{
-  content:"";position:absolute;inset:0;
-  background:var(--bg) center/cover no-repeat;
-  opacity:.16;z-index:-1;
-}
-.bgphoto::after{
-  content:"";position:absolute;inset:0;
-  background:rgba(250,246,238,.84);
-  z-index:-1;
-}
-.bgphoto.dark::before{opacity:.3}
-.bgphoto.dark::after{background:rgba(58,71,44,.86)}
-.band{width:100%;height:auto;display:block}
-.breaker{padding:0}
-
-/* ---------- Type ---------- */
-.eyebrow{
-  font-family:'Montserrat',sans-serif;
-  font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;
-  color:var(--olive);
-  margin-bottom:8px;
-}
-.ttl{
-  font-family:'Cinzel',Georgia,serif;
-  font-weight:400;
-  font-size:clamp(1.8rem,7.5vw,2.5rem);
-  letter-spacing:.06em;line-height:1.3;
-  color:var(--sage);
-  margin:6px 0 20px;
-}
-.ttl-p{
-  font-family:'Playfair Display',Georgia,serif;
-  font-weight:400;
-  font-size:clamp(2rem,8vw,2.6rem);
-  line-height:1.25;
-  color:var(--olive-dark);
-  margin:6px 0 20px;
-}
-.ttl-l{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:600;
-  font-size:clamp(2.6rem,11vw,3.6rem);
-  line-height:1.2;
-  color:#faf6ee;
-  margin:6px 0 20px;
-}
-.ttl-sub{
-  font-family:'Cinzel',Georgia,serif;
-  font-size:1.3rem;letter-spacing:.08em;
-  color:var(--olive);
-  margin:0 0 20px;
-}
-.regal{
-  font-family:'Cinzel',Georgia,serif;
-  font-size:clamp(1rem,4vw,1.2rem);
-  letter-spacing:.08em;line-height:1.8;
-  color:var(--text);
-}
-.gold-line{
-  width:70px;height:1px;background:var(--gold);
-  margin:26px auto;
-}
-.note{
-  font-family:'Montserrat',sans-serif;
-  font-size:.82rem;letter-spacing:.06em;
-  color:var(--gray);
-  margin-top:22px;
-  transition:opacity 1.2s ease;
-}
-.note.hide{opacity:0}
+/* Fade and letter/word animation */
+.fx{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
+.fx.on{opacity:1;transform:none}
+.ltr{opacity:0;transition:opacity .6s ease;white-space:pre}
+.ltr.on{opacity:1}
+.w{opacity:0;transition:opacity .5s ease}
+.w.on{opacity:1}
 
 /* ---------- Welcome ---------- */
-#welcome{
-  min-height:100vh;
-  display:flex;align-items:center;justify-content:center;
-  background:
-    linear-gradient(rgba(250,246,238,.35),rgba(250,246,238,.35)),
-    url('images/welcome-bg.jpg?v=3') center/cover no-repeat;
-  text-align:center;
-  padding:70px 20px;
-}
-.wl-lead{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:600;
-  font-size:clamp(1.9rem,8.5vw,3rem);
-  line-height:1.25;
-  color:var(--olive-dark);
-  margin-bottom:22px;
-}
-.wl-name{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(3.6rem,15vw,6rem);
-  line-height:0.9;
-  margin:0;
-  color:var(--olive-dark);
-}
-.wl-amp{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(3rem,12vw,5rem);
-  line-height:0.9;
-  margin:0;
-  color:var(--gold);
-}
-.lt .w{display:inline-block;white-space:nowrap}
-.lt .ch{
-  display:inline-block;
-  opacity:0;
-  transform:translateY(12px);
-  transition:opacity 1.2s ease, transform 1.2s ease;
-}
-.lt .ch.in{opacity:1;transform:none}
+#welcome{background:linear-gradient(rgba(250,246,238,.35),rgba(250,246,238,.35)),url('images/welcome-bg.jpg?v=3') center/cover no-repeat}
+.lead{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--sage);line-height:1.4;min-height:70px}
+.nm{font-family:'Great Vibes',cursive;font-size:76px;line-height:.9;color:var(--sage);min-height:70px}
+.amp{font-family:'Great Vibes',cursive;font-size:60px;line-height:.9;color:var(--gold)}
 
 /* ---------- Parents ---------- */
-.parent{
-  font-family:'Pinyon Script',cursive;
-  font-size:clamp(1.7rem,7vw,2.4rem);
-  line-height:1.5;
-  color:var(--sage);
-  margin:8px 0;
-}
-.p-amp{
-  font-family:'Pinyon Script',cursive;
-  font-size:1.9rem;line-height:1.3;
-  color:var(--gold);
-}
+.regal{font-family:'Cinzel',serif;font-size:18px;letter-spacing:.06em;color:var(--sage);line-height:1.5;margin-bottom:18px}
+.pname{font-family:'Pinyon Script',cursive;font-size:40px;color:var(--sage);line-height:1.2}
+.pamp{font-family:'Pinyon Script',cursive;font-size:34px;color:var(--gold);line-height:1.1}
+.gold{width:70px;height:1px;background:var(--gold);margin:26px auto}
 
 /* ---------- Request ---------- */
-.req{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:600;
-  font-size:clamp(1.8rem,7vw,2.5rem);
-  line-height:1.3;
-  color:var(--sage);
-  margin-bottom:16px;
-}
-.request-lead{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-size:1.45rem;line-height:1.7;
-  color:var(--text);
-}
-.couple{
-  width:100%;max-width:520px;height:auto;
-  margin:28px auto 0;
-  border-radius:14px;
-}
+.req{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.5;color:var(--sage)}
+.req.small{font-size:20px;color:var(--text);margin-top:6px}
 
-/* Word-by-word split */
-.wd{display:inline-block}
+/* ---------- The Date ---------- */
+#date{background:var(--cream)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 18px;width:100%;max-width:560px}
+.card{position:relative;aspect-ratio:3/4;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.card .missing{position:absolute;inset:0;min-height:0}
+.scratch-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--text);margin-bottom:6px}
+.time{font-family:'Playfair Display',serif;font-size:36px;color:var(--sage);margin-top:10px}
 
-/* ---------- Date / scratch ---------- */
-.scratch-row{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;max-width:560px;margin:28px auto 0;
-}
-.scratch-card{
-  position:relative;
-  aspect-ratio:3/4;
-  border-radius:14px;overflow:hidden;
-  background:#ffffff;
-  box-shadow:0 8px 22px rgba(80,70,40,.18);
-  display:flex;align-items:center;justify-content:center;
-}
-.scratch-text{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:clamp(1.4rem,6vw,2.6rem);
-  line-height:1.1;
-  color:var(--olive-dark);
-  white-space:nowrap;
-}
-.scratch-card canvas{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  cursor:pointer;touch-action:none;
-}
+/* ---------- Separator ---------- */
+#separator{min-height:60vh;padding:0;background:var(--cream)}
+.sepwrap{width:100%}
 
-/* ---------- Image boxes (uncropped) ---------- */
-.imgbox{
-  position:relative;
-  border-radius:12px;
-  overflow:hidden;
-  background:var(--bg) center/cover no-repeat;
-  margin:0 auto 18px;
-}
-.imgbox::before{
-  content:"";position:absolute;inset:0;
-  background:rgba(250,246,238,.82);
-}
-.imgbox img{
-  position:relative;z-index:1;
-  width:100%;height:auto;display:block;
-}
-.imgbox.tinted{background:var(--tint)}
-.imgbox.tinted::before{display:none}
+/* ---------- Ceremony ---------- */
+#ceremony{background:var(--cream)}
+.venue{background:#fffaf1;border-radius:8px;padding:22px 18px 26px;margin-bottom:46px;box-shadow:0 2px 12px rgba(0,0,0,.08);width:100%}
+.vt{font-family:'Libre Baskerville',serif;font-size:20px;color:var(--sage);margin:14px 0 10px;font-weight:700}
+.vd{font-family:'Libre Baskerville',serif;font-size:15px;line-height:1.7;color:var(--text)}
+.venue iframe{width:100%;height:220px;border:0;margin-top:14px;border-radius:4px}
+.btn{display:inline-block;margin-top:14px;font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.15em;text-transform:uppercase;padding:10px 20px;border:1px solid var(--olive);color:var(--olive);background:transparent;border-radius:30px;text-decoration:none;cursor:pointer}
 
-/* ---------- Ceremony cards ---------- */
-.card{
-  background:rgba(255,255,255,.7);
-  border:1px solid rgba(184,146,47,.35);
-  border-radius:16px;
-  padding:26px 20px;
-  margin:22px auto 0;
-  max-width:520px;
-}
-.card-title{
-  font-family:'Libre Baskerville',Georgia,serif;
-  font-weight:400;
-  font-size:clamp(1.4rem,5.5vw,1.8rem);
-  line-height:1.3;
-  color:var(--sage);
-  margin:0 0 12px;
-}
-.info{
-  font-family:'Libre Baskerville',Georgia,serif;
-  font-size:clamp(.85rem,3.4vw,1rem);
-  line-height:1.9;
-  color:var(--text);
-}
-.nl{white-space:nowrap}
-.map{
-  width:100%;height:240px;border:0;border-radius:12px;margin-top:16px;
-}
-.btn{
-  display:inline-block;margin-top:16px;
-  padding:11px 26px;
-  border:1px solid var(--gold);
-  background:transparent;
-  color:var(--olive);
-  font-family:'Montserrat',sans-serif;
-  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
-  border-radius:30px;text-decoration:none;cursor:pointer;
-}
+/* ---------- Bible verse ---------- */
+#verse{background:var(--sage);color:#fff;padding:120px 26px}
+#verse .title{color:#fff;font-size:32px;margin-bottom:34px}
+#verse .ph{max-width:460px;margin-bottom:44px}
+.verse{font-family:'Pinyon Script',cursive;font-size:42px;line-height:1.4;color:#fff;margin-bottom:34px}
+.verse .w{display:inline-block}
+.verse-ref{font-family:'Montserrat',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:#fff}
 
-/* ---------- Verse (full screen) ---------- */
-.verse-sec{
-  min-height:100vh;min-height:100dvh;
-  display:flex;align-items:center;
-  padding:80px 0;
-}
-.verse-sec .wrap{width:100%}
-.verse-img{
-  width:100%;height:auto;border-radius:12px;margin-bottom:10px;
-}
-.verse{
-  font-family:'Pinyon Script',cursive;
-  font-size:clamp(2.4rem,10vw,3.8rem);
-  line-height:1.6;
-  color:#ffffff;
-  margin:36px 0 10px;
-  padding:0 6px;
-}
-.ref{
-  font-family:'Montserrat',sans-serif;
-  font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-  color:#ffffff;
-  margin-top:28px;
-}
-
-/* ---------- Gallery ---------- */
-.photo{
-  width:100%;height:auto;display:block;
-  margin:0 0 28px;
-}
+/* ---------- Story ---------- */
+#story{background:var(--cream)}
+.sub{font-family:'Cinzel',serif;font-size:20px;color:var(--sage);letter-spacing:.05em;margin-bottom:34px}
+.gal{margin-bottom:34px}
 
 /* ---------- Attire ---------- */
-.formal{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:600;font-size:1.6rem;
-  color:var(--sage);
-  margin-top:20px;
-}
-.dress-line{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:600;
-  font-size:1.3rem;line-height:1.8;
-}
-.swatches{
-  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
-  margin-top:18px;
-}
-.swatch{
-  width:46px;height:46px;border-radius:50%;
-  border:2px solid #fff;
-  box-shadow:0 0 0 1px rgba(80,70,40,.25);
-  cursor:pointer;
-}
-.swatch.on{box-shadow:0 0 0 2px var(--gold)}
-.swatch-name{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:600;font-size:1.5rem;
-  color:var(--olive-dark);
-  margin-top:18px;min-height:1.8em;
-}
-.swatch-note{
-  font-family:'Montserrat',sans-serif;
-  font-size:.88rem;line-height:1.7;
-  max-width:460px;margin:6px auto 0;
-  min-height:3em;
-}
-.gold-box{
-  display:inline-block;
-  background:var(--champagne);
-  border:1px solid var(--gold);
-  color:var(--olive-dark);
-  font-family:'Montserrat',sans-serif;
-  font-weight:600;letter-spacing:.08em;
-  padding:12px 18px;border-radius:8px;
-  margin-top:22px;
-}
+#attire{background:var(--cream)}
+.dress{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.6;color:var(--text)}
+.dress.bold{font-weight:600;color:var(--sage)}
+.palette{display:flex;flex-direction:column;gap:14px;width:100%;margin:22px auto 14px;max-width:460px}
+.sw{display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;padding:6px 10px;border-radius:6px}
+.sw:hover{background:rgba(255,255,255,.5)}
+.chip{width:46px;height:46px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.1)}
+.swn{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--text)}
+.swnote{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--sage);min-height:60px;max-width:460px;margin:8px auto 18px;line-height:1.5}
+.nowhite{background:var(--champagne);color:var(--olive-dark);padding:16px 18px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:.15em;text-transform:uppercase;max-width:460px;width:100%}
 
-/* ---------- Sponsors / entourage / gift ---------- */
-.sponsor{
-  font-family:'Allura',cursive;
-  font-size:clamp(1.8rem,7vw,2.2rem);
-  line-height:1.5;
-  color:var(--sage);
-}
-.role{
-  font-family:'Montserrat',sans-serif;
-  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
-  color:var(--gold);
-  margin-top:24px;
-}
-.person{
-  font-family:'Allura',cursive;
-  font-size:clamp(1.7rem,6.5vw,2.1rem);
-  line-height:1.5;
-  color:var(--text);
-}
-.gift{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-size:1.6rem;line-height:1.7;
-  max-width:560px;margin:18px auto 0;
-}
+/* ---------- Sponsors and entourage ---------- */
+#principal{background:#e6c9a0}
+#entourage{background:#c9d3b4}
+#secondary{background:#efe6d2}
+.tintphoto{max-width:460px;margin:0 auto 30px}
+.role{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive-dark);margin-top:16px}
+.nlist{font-family:'Allura',cursive;font-size:30px;line-height:1.4;color:var(--olive-dark)}
+.nlist.sage{color:var(--sage)}
 
-/* ---------- Countdown (olive) ---------- */
-.olive-sec{background:var(--olive);color:#faf6ee}
-.olive-sec .eyebrow{color:var(--champagne)}
-.cd-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:10px;max-width:520px;margin:26px auto 0;
-}
-.cd{
-  background:rgba(250,246,238,.08);
-  border:1px solid var(--gold-light);
-  border-radius:12px;
-  padding:14px 4px;
-}
-.cd b{
-  display:block;
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:600;font-size:2rem;line-height:1.2;
-  color:#faf6ee;
-}
-.cd span{
-  font-family:'Montserrat',sans-serif;
-  font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--champagne);
-}
-.caption{
-  font-family:'Montserrat',sans-serif;
-  font-size:.88rem;letter-spacing:.05em;
-  margin-top:20px;
-  color:#f3ead6;
-}
-.olive-sec .btn{color:#faf6ee;border-color:var(--gold-light)}
-.see-you{
-  font-family:'Satisfy',cursive;
-  font-size:3.2rem;
-  color:var(--champagne);
-  margin-top:28px;
-}
+/* ---------- Gift guide and camera ---------- */
+#gift{background:var(--cream)}
+.giftmsg{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.6;color:var(--text);max-width:600px;margin:0 auto}
+#camera{background:var(--cream);padding:40px 22px}
+#camera .ph{max-width:620px}
 
-@media (max-width:480px){
-  .ttl{font-size:1.9rem}
-  .ttl-p{font-size:2rem}
-}
+/* ---------- Share snaps ---------- */
+#share{background:var(--cream)}
+.shareline{font-family:'Libre Baskerville',serif;font-size:19px;line-height:1.7;color:var(--text)}
+.shareline.tag{font-weight:700;color:var(--sage);font-size:21px;margin-top:6px}
+
+/* ---------- Countdown ---------- */
+#countdown{background:var(--olive);color:var(--cream)}
+#countdown .eyebrow{color:var(--cream);opacity:.85}
+.cdtitle{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:600;color:var(--cream);margin-bottom:24px}
+.boxes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.cd{background:var(--gold);color:var(--cream);min-width:74px;padding:14px 8px;border-radius:4px;border:1px solid var(--gold-light)}
+.cdn{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;line-height:1}
+.cdl{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-top:6px}
+.cap{font-family:'Libre Baskerville',serif;font-size:15px;color:var(--cream);margin-bottom:18px}
+.btn-light{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.15em;text-transform:uppercase;padding:11px 22px;border:1px solid var(--cream);background:var(--cream);color:var(--olive-dark);border-radius:30px;cursor:pointer}
+.seeyou{font-family:'Satisfy',cursive;font-size:52px;color:var(--cream);margin-top:30px;line-height:1.2}
 </style>
 </head>
-<body>
+<body class="locked">
 
+<!-- Cover -->
+<div id="cover"><div class="tap" id="openBtn">TAP TO OPEN</div></div>
+<div id="flash"></div>
+
+<button id="musicBtn" type="button">Pause music</button>
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
-<button id="musicBtn" class="music-btn" type="button">Play music</button>
-<div id="white"></div>
 
-<!-- COVER -->
-<section id="cover" role="button" tabindex="0" aria-label="Tap to open">
-  <div class="tap">Tap to open</div>
-</section>
+<main>
 
-<!-- WELCOME -->
-<section id="welcome" data-seq-section>
-  <div class="wrap">
-    <p class="wl-lead lt" data-step="2">Welcome to the wedding ceremony of</p>
-    <p class="wl-name lt" data-step="2">John Paul</p>
-    <p class="wl-amp rv" data-step="1">&amp;</p>
-    <p class="wl-name lt" data-step="2">Apple Mhe</p>
+<!-- Welcome -->
+<section class="sec" id="welcome">
+  <div class="inner">
+    <p class="lead" id="lead" data-text="Welcome to the wedding ceremony of"></p>
+    <div class="nm" id="n1" data-text="John Paul"></div>
+    <div class="amp fx" id="amp">&amp;</div>
+    <div class="nm" id="n3" data-text="Apple Mhe"></div>
   </div>
 </section>
 
-<!-- PARENTS -->
-<section id="parents" class="sec" data-seq-section>
-  <div class="wrap">
-    <p class="regal rv" data-step="1">With the love and support of our parents</p>
-    <p class="parent rv" data-step="0.5" style="margin-top:30px">Mr. Rodolfo Reanzares</p>
-    <p class="p-amp rv" data-step="0.5">&amp;</p>
-    <p class="parent rv" data-step="0.5">Mrs. Jocelyn Reanzares</p>
-    <div class="gold-line rv" data-step="0.5"></div>
-    <p class="parent rv" data-step="0.5">Mr. Eduardo Nollora (+)</p>
-    <p class="p-amp rv" data-step="0.5">&amp;</p>
-    <p class="parent rv" data-step="0.5">Mrs. Marichu Nollora</p>
+<!-- Parents -->
+<section class="sec" id="parents">
+  <div class="inner">
+    <p class="regal fx" id="p0">With the love and support of our parents</p>
+    <p class="pname fx" id="p1">Mr. Rodolfo Reanzares</p>
+    <p class="pamp fx" id="p2">&amp;</p>
+    <p class="pname fx" id="p3">Mrs. Jocelyn Reanzares</p>
+    <div class="gold fx" id="p4"></div>
+    <p class="pname fx" id="p5">Mr. Eduardo Nollora (+)</p>
+    <p class="pamp fx" id="p6">&amp;</p>
+    <p class="pname fx" id="p7">Mrs. Marichu Nollora</p>
   </div>
 </section>
 
-<!-- REQUEST -->
-<section id="request" class="sec" data-seq-section>
-  <div class="wrap">
-    <p class="req wf">Request the honor of your presence</p>
-    <p class="request-lead wf">to witness and to celebrate with us as we exchange our marriage vows</p>
-    <img class="rv couple" data-step="1" src="images/couple.jpg?v=3" alt="John Paul and Apple Mhe" onerror="this.alt='Photo not found: couple.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
+<!-- Request -->
+<section class="sec" id="request">
+  <div class="inner">
+    <p class="req" id="req1" data-text="Request the honor of your presence"></p>
+    <p class="req small" id="req2" data-text="to witness and to celebrate with us as we exchange our marriage vows"></p>
+    <div class="ph fx" id="couple" style="margin-top:34px"><img class="pimg" src="images/couple.jpg?v=3" alt="John Paul and Apple Mhe"></div>
   </div>
 </section>
 
-<!-- DATE -->
-<section id="date" class="sec" data-seq-section>
-  <div class="wrap">
-    <p class="eyebrow rv">Mark your calendar</p>
-    <h2 class="ttl-p rv">The Date</h2>
-    <div class="scratch-row rv">
-      <div class="scratch-card">
-        <span class="scratch-text">January</span>
-        <canvas data-src="images/scratch1.jpg?v=3"></canvas>
-      </div>
-      <div class="scratch-card">
-        <span class="scratch-text">9</span>
-        <canvas data-src="images/scratch2.jpg?v=3"></canvas>
-      </div>
-      <div class="scratch-card">
-        <span class="scratch-text">2027</span>
-        <canvas data-src="images/scratch3.jpg?v=3"></canvas>
-      </div>
+<!-- The Date -->
+<section class="sec" id="date">
+  <div class="inner">
+    <p class="eyebrow fx" id="dEyebrow">Mark your calendar</p>
+    <h2 class="title pf fx" id="dTitle" style="font-family:'Playfair Display',serif;letter-spacing:.02em">The Date</h2>
+    <p class="scratch-note fx" id="scratchNote">Scratch each box to reveal the date.</p>
+    <div class="cards">
+      <div class="card fx" id="c1"><img src="images/scratch1.jpg?v=3" alt="January"><canvas></canvas></div>
+      <div class="card fx" id="c2"><img src="images/scratch2.jpg?v=3" alt="9"><canvas></canvas></div>
+      <div class="card fx" id="c3"><img src="images/scratch3.jpg?v=3" alt="2027"><canvas></canvas></div>
     </div>
-    <p class="note" id="scratchNote">Scratch each box to reveal the date</p>
-    <p class="time" id="timeLine">7:00 A.M.</p>
+    <p class="time fx" id="dTime">7:00 A.M.</p>
   </div>
 </section>
 
-<!-- SECTION BREAKER (waits until all three scratch cards are revealed) -->
-<section class="breaker" data-seq-section data-gate="scratch" data-hold="2">
-  <img class="rv band" data-step="0" src="images/separate1.jpg?v=3" alt="" onerror="this.alt='Photo not found: separate1.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
+<!-- Separator -->
+<section class="sec" id="separator">
+  <div class="sepwrap fx" id="sepWrap"><img class="pimg" src="images/separate1.jpg?v=3" alt=""></div>
 </section>
 
-<!-- CEREMONY & RECEPTION -->
-<section id="ceremony" class="sec flush bgphoto" data-seq-section style="--bg:url('images/church.jpg?v=3')">
-  <div class="wrap">
-    <p class="eyebrow rv">Where &amp; When</p>
-    <h2 class="ttl-p rv">Ceremony &amp; Reception</h2>
+<!-- Ceremony and Reception -->
+<section class="sec" id="ceremony">
+  <div class="inner">
+    <p class="eyebrow fx" id="cEyebrow">Where &amp; When</p>
+    <h2 class="title fx" id="cTitle" style="font-family:'Playfair Display',serif;letter-spacing:.02em">Ceremony &amp; Reception</h2>
 
-    <div class="card rv" data-step="1.2">
-      <div class="imgbox" style="--bg:url('images/church.jpg?v=3')">
-        <img src="images/church.jpg?v=3" alt="St. Ignatius of Loyola Parish Church" onerror="this.alt='Photo not found: church.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-      </div>
-      <h3 class="card-title">The Ceremony</h3>
-      <p class="info"><span class="nl">Saturday, January 9, 2027 · 7:00 A.M.</span><br>St. Ignatius of Loyola Parish Church<br>Poblacion Torrijos, Marinduque</p>
-      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=St.+Ignatius+of+Loyola+Parish+Church+Poblacion+Torrijos+Marinduque&amp;output=embed"></iframe>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Ignatius+of+Loyola+Parish+Church+Poblacion+Torrijos+Marinduque" target="_blank" rel="noopener">View map</a>
+    <div class="venue fx" id="venue1">
+      <div class="ph"><img class="pimg" src="images/church.jpg?v=3" alt="St. Ignatius of Loyola Parish Church"></div>
+      <h3 class="vt">The Ceremony</h3>
+      <p class="vd">Saturday, January 9, 2027 &middot; 7:00 A.M.</p>
+      <p class="vd">St. Ignatius of Loyola Parish Church</p>
+      <p class="vd">Poblacion Torrijos, Marinduque</p>
+      <iframe loading="lazy" title="Map to St. Ignatius of Loyola Parish Church" src="https://www.google.com/maps?q=St.+Ignatius+of+Loyola+Parish+Church+Poblacion+Torrijos+Marinduque&output=embed"></iframe>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=St.+Ignatius+of+Loyola+Parish+Church+Poblacion+Torrijos+Marinduque" target="_blank" rel="noopener">View map</a>
     </div>
 
-    <div class="card rv" data-step="1.2">
-      <div class="imgbox" style="--bg:url('images/reception.jpg?v=3')">
-        <img src="images/reception.jpg?v=3" alt="Sibuyao Covered Court" onerror="this.alt='Photo not found: reception.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-      </div>
-      <h3 class="card-title">The Reception</h3>
-      <p class="info">To follow<br>Sibuyao Covered Court<br>Barangay Sibuyao, Torrijos, Marinduque</p>
-      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Sibuyao+Covered+Court+Barangay+Sibuyao+Torrijos+Marinduque&amp;output=embed"></iframe>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sibuyao+Covered+Court+Barangay+Sibuyao+Torrijos+Marinduque" target="_blank" rel="noopener">View map</a>
+    <div class="venue fx" id="venue2">
+      <div class="ph"><img class="pimg" src="images/reception.jpg?v=3" alt="Sibuyao Covered Court"></div>
+      <h3 class="vt">The Reception</h3>
+      <p class="vd">To follow</p>
+      <p class="vd">Sibuyao Covered Court</p>
+      <p class="vd">Barangay Sibuyao, Torrijos, Marinduque</p>
+      <iframe loading="lazy" title="Map to Sibuyao Covered Court" src="https://www.google.com/maps?q=Sibuyao+Covered+Court+Barangay+Sibuyao+Torrijos+Marinduque&output=embed"></iframe>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sibuyao+Covered+Court+Barangay+Sibuyao+Torrijos+Marinduque" target="_blank" rel="noopener">View map</a>
     </div>
   </div>
 </section>
 
-<!-- VERSE (full screen) -->
-<section id="verse" class="sec verse-sec bgphoto dark" data-seq-section style="--bg:url('images/bible.jpg?v=3')">
-  <div class="wrap">
-    <h2 class="ttl rv" style="color:#ffffff">Our Bible Verse</h2>
-    <img class="rv verse-img" data-step="1" src="images/bible.jpg?v=3" alt="" onerror="this.alt='Photo not found: bible.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    <p class="verse wf">I have found the one whom my soul loves.</p>
-    <p class="ref rv" data-step="1.2">Song of Solomon 3:4</p>
+<!-- Our Bible Verse -->
+<section class="sec" id="verse">
+  <div class="inner">
+    <h2 class="title fx" id="vTitle">Our Bible Verse</h2>
+    <div class="ph fx" id="vPhoto"><img class="pimg" src="images/bible.jpg?v=3" alt="Bible verse"></div>
+    <p class="verse" id="verseText" data-text="I have found the one whom my soul loves."></p>
+    <p class="verse-ref fx" id="vRef">Song of Solomon 3:4</p>
   </div>
 </section>
 
-<!-- OUR STORY / MOMENTS -->
-<section id="moments" class="sec" data-seq-section>
-  <div class="wrap">
-    <h2 class="ttl rv">Our Story</h2>
-    <p class="ttl-sub rv">Our Moments</p>
-  </div>
-  <div class="wrap" style="padding-top:20px">
-    <img class="scrollfade photo" src="images/gallery1.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery1.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    <img class="scrollfade photo" src="images/gallery3.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery3.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    <img class="scrollfade photo" src="images/gallery4.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery4.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    <img class="scrollfade photo" src="images/gallery5.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery5.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    <img class="scrollfade photo" src="images/gallery6.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery6.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
+<!-- Our Story -->
+<section class="sec" id="story">
+  <div class="inner">
+    <h2 class="title fx" id="sTitle">Our Story</h2>
+    <p class="sub fx" id="sSub">Our Moments</p>
+    <div class="gal fx"><img class="pimg" src="images/gallery1.jpg?v=3" alt="Our moment"></div>
+    <div class="gal fx"><img class="pimg" src="images/gallery3.jpg?v=3" alt="Our moment"></div>
+    <div class="gal fx"><img class="pimg" src="images/gallery4.jpg?v=3" alt="Our moment"></div>
+    <div class="gal fx"><img class="pimg" src="images/gallery5.jpg?v=3" alt="Our moment"></div>
+    <div class="gal fx"><img class="pimg" src="images/gallery6.jpg?v=3" alt="Our moment"></div>
   </div>
 </section>
 
-<!-- ATTIRE -->
-<section id="attire" class="sec" data-seq-section>
-  <div class="wrap">
-    <p class="eyebrow rv">Dress Code</p>
-    <h2 class="ttl rv">Attire</h2>
-    <p class="formal rv">Formal Attire</p>
-    <p class="dress-line rv">Ninong: Beige or Cream Barong/Suit&amp;Tie</p>
-    <p class="dress-line rv">Ninang: Champagne Beige Gown</p>
-    <p class="dress-line rv">For Guest: Semi Formal</p>
-
-    <p class="formal rv" style="margin-top:34px">Color Palette</p>
-    <div class="swatches rv">
-      <button class="swatch" type="button" style="background:#6b7a2e" data-name="Olive Green" data-note="Peace and new beginnings. Olive branches have long symbolized peace, renewal, and hope for a life together."></button>
-      <button class="swatch" type="button" style="background:#9bb487" data-name="Light Sage Green" data-note="Calm, growth, and fresh starts. It reflects healing, harmony, and a gentle, hopeful beginning for the couple."></button>
-      <button class="swatch" type="button" style="background:#7d8c6e" data-name="Sage Gray" data-note="Timeless and grounded. It stands for steady, enduring love and quiet, understated elegance."></button>
-      <button class="swatch" type="button" style="background:#8a8a8a" data-name="Gray" data-note="Balance and sophistication. Gray represents a steady, lasting commitment and refined, modern elegance."></button>
-      <button class="swatch" type="button" style="background:#e6c9a0" data-name="Champagne Beige" data-note="Warmth and celebration. Champagne tones suggest gentle luxury, joy, and the glow of a festive occasion."></button>
+<!-- Attire -->
+<section class="sec" id="attire">
+  <div class="inner">
+    <p class="eyebrow fx" id="aEyebrow">Dress Code</p>
+    <h2 class="title fx" id="aTitle">Attire</h2>
+    <p class="dress bold fx" id="aFormal">Formal Attire</p>
+    <p class="dress fx" id="aNinong">Ninong: Beige or Cream Barong/Suit&amp;Tie</p>
+    <p class="dress fx" id="aNinang">Ninang: Champagne Beige Gown</p>
+    <p class="dress fx" id="aGuest">For Guest: Semi Formal</p>
+    <p class="dress bold fx" id="aPal" style="margin-top:26px">Color Palette</p>
+    <div class="palette">
+      <div class="sw fx" data-note="Peace and new beginnings. Olive branches have long symbolized peace, renewal, and hope for a life together."><span class="chip" style="background:#6b7a2e"></span><span class="swn">Olive Green</span></div>
+      <div class="sw fx" data-note="Calm, growth, and fresh starts. It reflects healing, harmony, and a gentle, hopeful beginning for the couple."><span class="chip" style="background:#9bb487"></span><span class="swn">Light Sage Green</span></div>
+      <div class="sw fx" data-note="Timeless and grounded. It stands for steady, enduring love and quiet, understated elegance."><span class="chip" style="background:#7d8c6e"></span><span class="swn">Sage Gray</span></div>
+      <div class="sw fx" data-note="Balance and sophistication. Gray represents a steady, lasting commitment and refined, modern elegance."><span class="chip" style="background:#8a8a8a"></span><span class="swn">Gray</span></div>
+      <div class="sw fx" data-note="Warmth and celebration. Champagne tones suggest gentle luxury, joy, and the glow of a festive occasion."><span class="chip" style="background:#e6c9a0"></span><span class="swn">Champagne Beige</span></div>
     </div>
-    <p class="swatch-name rv" id="swatchName"></p>
-    <p class="swatch-note rv" id="swatchNote">Tap a color to see its meaning.</p>
-
-    <div class="rv" style="margin-top:20px">
-      <span class="gold-box">STRICTLY NO WEARING WHITE</span>
-    </div>
+    <p class="swnote fx" id="swNote">Tap a color to see its meaning.</p>
+    <div class="nowhite fx" id="aBox">STRICTLY NO WEARING WHITE</div>
   </div>
 </section>
 
-<!-- PRINCIPAL SPONSORS -->
-<section id="principal" class="sec flush bgphoto" data-seq-section style="--bg:url('images/principal.jpg?v=3')">
-  <div class="wrap">
-    <div class="imgbox tinted rv" data-step="1" style="--tint:#e6c9a0">
-      <img src="images/principal.jpg?v=3" alt="" onerror="this.alt='Photo not found: principal.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    </div>
-    <p class="eyebrow rv">Honored Guests</p>
-    <h2 class="ttl rv">Principal Sponsors</h2>
-    <p class="sponsor rv">Mr. Allan P. Retardo</p>
-    <p class="sponsor rv">Mr. Jaime F. Ricahuerta</p>
-    <p class="sponsor rv">Mr. Andres R. Cruzado</p>
-    <p class="sponsor rv">Mr. Raul F. Reanzares</p>
-    <p class="sponsor rv">Mr. Nelson B. Tolentino</p>
-    <p class="sponsor rv">Mr. Leonardo P. Pimentel</p>
-    <p class="sponsor rv">Mrs. Jovita M. Quinto</p>
-    <p class="sponsor rv">Mrs. Anesia R. Grimaldo</p>
-    <p class="sponsor rv">Mrs. Flordeliza F. Frias</p>
-    <p class="sponsor rv">Mrs. Annabelle V. Penaflor</p>
-    <p class="sponsor rv">Mrs. Marilyn R. Ferrer</p>
-    <p class="sponsor rv">Mrs. Angie R. Ricahuerta</p>
+<!-- Principal Sponsors -->
+<section class="sec" id="principal">
+  <div class="inner">
+    <div class="tintphoto fx ph"><img class="pimg" src="images/principal.jpg?v=3" alt="Principal Sponsors"></div>
+    <p class="eyebrow fx" id="pEyebrow">Honored Guests</p>
+    <h2 class="title fx" id="pTitle">Principal Sponsors</h2>
+    <p class="nlist pn fx">Mr. Allan P. Retardo</p>
+    <p class="nlist pn fx">Mr. Jaime F. Ricahuerta</p>
+    <p class="nlist pn fx">Mr. Andres R. Cruzado</p>
+    <p class="nlist pn fx">Mr. Raul F. Reanzares</p>
+    <p class="nlist pn fx">Mr. Nelson B. Tolentino</p>
+    <p class="nlist pn fx">Mr. Leonardo P. Pimentel</p>
+    <p class="nlist pn fx">Mrs. Jovita M. Quinto</p>
+    <p class="nlist pn fx">Mrs. Anesia R. Grimaldo</p>
+    <p class="nlist pn fx">Mrs. Flordeliza P. Frias</p>
+    <p class="nlist pn fx">Mrs. Annabelle V. Penaflor</p>
+    <p class="nlist pn fx">Mrs. Marilyn Pereyra</p>
+    <p class="nlist pn fx">Mrs. Angielyn Ricahuerta</p>
   </div>
 </section>
 
-<!-- ENTOURAGE -->
-<section id="entourage" class="sec flush bgphoto" data-seq-section style="--bg:url('images/entourage.jpg?v=3')">
-  <div class="wrap">
-    <div class="imgbox tinted rv" data-step="1" style="--tint:#c9d3b4">
-      <img src="images/entourage.jpg?v=3" alt="" onerror="this.alt='Photo not found: entourage.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    </div>
-    <p class="eyebrow rv">Our Entourage</p>
-    <h2 class="ttl rv">Entourage</h2>
-    <p class="role rv">Best Man</p>
-    <p class="person rv">Joshua P. Reanzares</p>
-    <p class="role rv">Maid of Honor</p>
-    <p class="person rv">Abegail L. Balahan</p>
-    <p class="role rv">Groom's Men</p>
-    <p class="person rv">John Joseph R. Nollora</p>
-    <p class="person rv">John Pol B. Ricahuerta</p>
-    <p class="person rv">Eldren P. Apostol</p>
-    <p class="role rv">Bride's Maids</p>
-    <p class="person rv">Jenivie N. Revilloza</p>
-    <p class="person rv">Magielyn P. Retardo</p>
-    <p class="person rv">Khristine M. Lumalang</p>
+<!-- Entourage -->
+<section class="sec" id="entourage">
+  <div class="inner">
+    <div class="ph tintphoto fx"><img class="pimg" src="images/entourage.jpg?v=3" alt="Entourage"></div>
+    <p class="eyebrow fx" id="eEyebrow">Our Entourage</p>
+    <h2 class="title fx" id="eTitle">Entourage</h2>
+    <p class="role en fx">Best Man</p>
+    <p class="nlist sage en fx">Joshua P. Reanzares</p>
+    <p class="role en fx">Maid of Honor</p>
+    <p class="nlist sage en fx">Abegail L. Balahan</p>
+    <p class="role en fx">Groom's Men</p>
+    <p class="nlist sage en fx">John Joseph R. Nollora</p>
+    <p class="nlist sage en fx">John Pol B. Ricahuerta</p>
+    <p class="nlist sage en fx">Eldren P. Apostol</p>
+    <p class="role en fx">Bride's Maids</p>
+    <p class="nlist sage en fx">Jenivie N. Revilloza</p>
+    <p class="nlist sage en fx">Magielyn P. Retardo</p>
+    <p class="nlist sage en fx">Khristine M. Lumalang</p>
   </div>
 </section>
 
-<!-- SECONDARY SPONSORS -->
-<section id="secondary" class="sec flush bgphoto" data-seq-section style="--bg:url('images/secondary.jpg?v=3')">
-  <div class="wrap">
-    <div class="imgbox tinted rv" data-step="1" style="--tint:#efe6d2">
-      <img src="images/secondary.jpg?v=3" alt="" onerror="this.alt='Photo not found: secondary.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    </div>
-    <p class="eyebrow rv">Special Roles</p>
-    <h2 class="ttl rv">Secondary Sponsors</h2>
-    <p class="role rv">Candle</p>
-    <p class="person rv">Trisha Jean P. Reanzares</p>
-    <p class="person rv">Rodolfo Jr .P. Reanzares</p>
-    <p class="role rv">Viel</p>
-    <p class="person rv">Elma R. Nollora</p>
-    <p class="person rv">Nolan R. Nollora</p>
-    <p class="role rv">Cord</p>
-    <p class="person rv">Jessa P. Ampeloquio</p>
-    <p class="person rv">John Patrick Quinto</p>
-    <p class="role rv">Ring Bearer</p>
-    <p class="person rv">Justine Brylle L. Togonan</p>
-    <p class="role rv">Coin Bearer</p>
-    <p class="person rv">Khian Jhay P. Pimentel</p>
-    <p class="role rv">Bible Bearer</p>
-    <p class="person rv">Rain R. Bombita</p>
-    <p class="role rv">Flower Girls</p>
-    <p class="person rv">Cylyn Miel F. Frivaldo</p>
-    <p class="person rv">Mhieharah May A. Reanzares</p>
+<!-- Secondary Sponsors -->
+<section class="sec" id="secondary">
+  <div class="inner">
+    <div class="ph tintphoto fx"><img class="pimg" src="images/secondary.jpg?v=3" alt="Secondary Sponsors"></div>
+    <p class="eyebrow fx" id="sEyebrow">Special Roles</p>
+    <h2 class="title fx" id="sdTitle">Secondary Sponsors</h2>
+    <p class="role sn fx">Candle</p>
+    <p class="nlist sage sn fx">Trisha Jean P. Reanzares</p>
+    <p class="nlist sage sn fx">Rodolfo Jr .P. Reanzares</p>
+    <p class="role sn fx">Viel</p>
+    <p class="nlist sage sn fx">Elma R. Nollora</p>
+    <p class="nlist sage sn fx">Nolan R. Nollora</p>
+    <p class="role sn fx">Cord</p>
+    <p class="nlist sage sn fx">Jessa P. Ampeloquio</p>
+    <p class="nlist sage sn fx">John Patrick Quinto</p>
+    <p class="role sn fx">Ring Bearer</p>
+    <p class="nlist sage sn fx">Justine Brylle L. Togonan</p>
+    <p class="role sn fx">Coin Bearer</p>
+    <p class="nlist sage sn fx">Khian Jhay P. Pimentel</p>
+    <p class="role sn fx">Bible Bearer</p>
+    <p class="nlist sage sn fx">Rain R. Bombita</p>
+    <p class="role sn fx">Flower Girls</p>
+    <p class="nlist sage sn fx">Cylyn Miel F. Frivaldo</p>
+    <p class="nlist sage sn fx">Mhieharah May A. Reanzares</p>
   </div>
 </section>
 
-<!-- GIFT GUIDE -->
-<section id="gift" class="sec flush bgphoto" data-seq-section style="--bg:url('images/giftguide.jpg?v=3')">
-  <div class="wrap">
-    <div class="imgbox rv" data-step="1" style="--bg:url('images/giftguide.jpg?v=3')">
-      <img src="images/giftguide.jpg?v=3" alt="" onerror="this.alt='Photo not found: giftguide.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
-    </div>
-    <p class="eyebrow rv">With Love</p>
-    <h2 class="ttl rv">Gift Guide</h2>
-    <p class="gift rv">With all that we have, we've been truly blessed. Your presence and prayers are all that we requested. But if you desire to give nonetheless, monetary gift is one we requested.</p>
+<!-- Gift Guide -->
+<section class="sec" id="gift">
+  <div class="inner">
+    <p class="eyebrow fx" id="gEyebrow">With Love</p>
+    <h2 class="title fx" id="gTitle">Gift Guide</h2>
+    <div class="ph fx" id="gPhoto"><img class="pimg" src="images/giftguide.jpg?v=3" alt="Gift Guide"></div>
+    <p class="giftmsg fx" id="gMsg">With all that we have, we've been truly blessed. Your presence and prayers are all that we requested. But if you desire to give nonetheless, monetary gift is one we requested.</p>
   </div>
 </section>
 
-<!-- COUNTDOWN (olive green) -->
-<section id="countdown" class="sec olive-sec" data-seq-section>
-  <div class="wrap">
-    <p class="eyebrow rv">Until We Say "I Do"</p>
-    <h2 class="ttl-l rv">Countdown</h2>
-    <div class="cd-grid rv">
-      <div class="cd"><b id="cd-d">--</b><span>Days</span></div>
-      <div class="cd"><b id="cd-h">--</b><span>Hours</span></div>
-      <div class="cd"><b id="cd-m">--</b><span>Minutes</span></div>
-      <div class="cd"><b id="cd-s">--</b><span>Seconds</span></div>
-    </div>
-    <p class="caption rv">Saturday, January 9, 2027 &middot; 7:00 A.M.</p>
-    <div class="rv">
-      <button class="btn" id="icsBtn" type="button">Add to Calendar</button>
-    </div>
-    <p class="see-you rv">See you there!</p>
+<!-- Camera -->
+<section class="sec" id="camera">
+  <div class="inner">
+    <div class="ph fx" id="cameraPhoto" style="margin:0 auto"><img class="pimg" src="images/camera.jpg?v=3" alt="Share snaps"></div>
   </div>
 </section>
+
+<!-- Share Snaps -->
+<section class="sec" id="share">
+  <div class="inner">
+    <h2 class="title fx" id="shTitle">SHARE SNAPS OF OUR LOVE</h2>
+    <p class="shareline fx" id="shL1">Help us capture our special day!</p>
+    <p class="shareline fx" id="shL2">Document our wedding from your perspective.</p>
+    <p class="shareline fx" id="shL3">Tag us in your photos and kindly share with the hashtag</p>
+    <p class="shareline tag fx" id="shL4">#JPickedhisApple</p>
+  </div>
+</section>
+
+<!-- Countdown -->
+<section class="sec" id="countdown">
+  <div class="inner">
+    <p class="eyebrow fx" id="kEyebrow">Until We Say &quot;I Do&quot;</p>
+    <h2 class="cdtitle fx" id="kTitle">Countdown</h2>
+    <div class="boxes">
+      <div class="cd fx"><div class="cdn" id="cdDays">0</div><div class="cdl">Days</div></div>
+      <div class="cd fx"><div class="cdn" id="cdHours">0</div><div class="cdl">Hours</div></div>
+      <div class="cd fx"><div class="cdn" id="cdMins">0</div><div class="cdl">Minutes</div></div>
+      <div class="cd fx"><div class="cdn" id="cdSecs">0</div><div class="cdl">Seconds</div></div>
+    </div>
+    <p class="cap fx" id="kCap">Saturday, January 9, 2027 &middot; 7:00 A.M.</p>
+    <button class="btn-light fx" id="calBtn" type="button">Add to Calendar</button>
+    <p class="seeyou fx" id="kSee">See you there!</p>
+  </div>
+</section>
+
+</main>
 
 <script>
-/* ---------- Music ---------- */
-const bgm = document.getElementById('bgm');
-const musicBtn = document.getElementById('musicBtn');
-function syncMusic(){
-  musicBtn.textContent = bgm.paused ? 'Play music' : 'Pause music';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- Photo not found placeholder ---------- */
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  const file = (img.getAttribute('src') || '').split('/').pop().split('?')[0];
+  const box = document.createElement('div');
+  box.className = 'missing';
+  box.textContent = 'Photo not found: ' + file;
+  img.replaceWith(box);
+}, true);
+
+/* ---------- Helpers ---------- */
+function show(el, dur = 900) {
+  el.style.transitionDuration = dur + 'ms';
+  el.classList.add('on');
 }
-bgm.addEventListener('play', syncMusic);
-bgm.addEventListener('pause', syncMusic);
-musicBtn.addEventListener('click', () => {
-  if (bgm.paused) { bgm.play().catch(()=>{}); } else { bgm.pause(); }
-});
-
-/* ---------- Cover: fade to white, then welcome ---------- */
-const cover = document.getElementById('cover');
-const white = document.getElementById('white');
-let opened = false;
-
-function openInvite(){
-  if (opened) return;
-  opened = true;
-  bgm.play().catch(()=>{});
-  white.classList.add('on');
-  setTimeout(() => {
-    cover.style.display = 'none';
-    window.scrollTo(0, 0);
-    white.classList.remove('on');
-    runNext();
-  }, 1450);
+function inView(el) {
+  return el.getBoundingClientRect().top < innerHeight * 0.85;
 }
-cover.addEventListener('click', openInvite);
-cover.addEventListener('keydown', e => {
-  if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInvite(); }
-});
-
-/* ---------- Split letters (welcome) ---------- */
-function splitLetters(el){
-  const text = el.textContent.trim();
-  el.textContent = '';
-  el.setAttribute('aria-label', text);
-  const words = text.split(' ');
-  words.forEach((word, wi) => {
-    const w = document.createElement('span');
-    w.className = 'w';
-    [...word].forEach(chr => {
-      const s = document.createElement('span');
-      s.className = 'ch';
-      s.textContent = chr;
-      w.appendChild(s);
-    });
-    el.appendChild(w);
-    if (wi < words.length - 1) el.appendChild(document.createTextNode(' '));
+function seen(el) {
+  return new Promise(res => {
+    const chk = () => {
+      if (inView(el)) {
+        window.removeEventListener('scroll', chk);
+        window.removeEventListener('resize', chk);
+        res();
+      }
+    };
+    window.addEventListener('scroll', chk, { passive: true });
+    window.addEventListener('resize', chk);
+    chk();
   });
 }
-document.querySelectorAll('.lt').forEach(splitLetters);
-
-/* ---------- Split into words (request lines and verse), 0.5 s apart ---------- */
-document.querySelectorAll('.wf').forEach(el => {
-  const words = el.textContent.trim().split(/\s+/);
-  el.textContent = '';
-  words.forEach((w, i) => {
+async function step(el, dur = 900, gap = 500) {
+  await seen(el);
+  show(el, dur);
+  await sleep(gap);
+}
+async function letters(el, stagger = 50) {
+  const t = el.dataset.text;
+  el.setAttribute('aria-label', t);
+  el.innerHTML = '';
+  [...t].forEach((c, i) => {
     const s = document.createElement('span');
-    s.className = 'wd rv';
-    s.dataset.step = '0.5';
-    s.textContent = w;
+    s.className = 'ltr';
+    s.textContent = c === ' ' ? '\u00a0' : c;
+    s.style.transitionDelay = (i * stagger) + 'ms';
     el.appendChild(s);
-    if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
   });
-});
-
-/* ---------- Name lists: 0.5 s per name ---------- */
-document.querySelectorAll('.sponsor, .person, .role').forEach(el => { el.dataset.step = '0.5'; });
-
-/* ---------- Sequenced sections ----------
-   Each section plays only after the previous one has finished,
-   and only once it has scrolled into view.
-   The breaker waits until all three scratch cards are revealed. */
-const seqSecs = [...document.querySelectorAll('[data-seq-section]')];
-let nextIdx = 0;
-let busy = false;
-let scratchDone = false;
-
-function playSection(sec, done){
-  let t = 0;
-  sec.querySelectorAll('.rv, .lt').forEach(el => {
-    if (el.classList.contains('lt')){
-      el.querySelectorAll('.ch').forEach((ch, i) => {
-        ch.style.transitionDelay = (t + i * 0.05) + 's';
-        ch.classList.add('in');
-      });
-      t += parseFloat(el.dataset.step ?? '2');
-    } else {
-      el.style.transitionDelay = t + 's';
-      el.classList.add('in');
-      t += parseFloat(el.dataset.step ?? '0.5');
-    }
-  });
-  const hold = parseFloat(sec.dataset.hold ?? '0.5');
-  setTimeout(done, (t + 1.8 + hold) * 1000);
+  void el.offsetWidth;
+  el.querySelectorAll('.ltr').forEach(s => s.classList.add('on'));
+  await sleep(t.length * stagger + 600);
 }
-
-function revealAll(sec){
-  sec.querySelectorAll('.rv, .ch').forEach(el => {
-    el.style.transitionDelay = '0s';
-    el.classList.add('in');
-  });
+function words(el) {
+  const ws = el.dataset.text.split(' ');
+  el.setAttribute('aria-label', el.dataset.text);
+  el.innerHTML = ws.map(w => `<span class="w">${w}</span>`).join(' ');
+  return $$('.w', el);
 }
-
-function runNext(){
-  if (!opened || busy) return;
-  while (nextIdx < seqSecs.length){
-    const sec = seqSecs[nextIdx];
-    if (sec.dataset.gate === 'scratch' && !scratchDone) return;   // wait for all three scratches
-    const r = sec.getBoundingClientRect();
-    if (r.bottom < 0){           // already scrolled past: show at once
-      revealAll(sec);
-      nextIdx++;
-      continue;
-    }
-    if (r.top > window.innerHeight * 0.85) return;   // not in view yet
-    busy = true;
-    playSection(sec, () => {
-      busy = false;
-      nextIdx++;
-      runNext();
-    });
-    return;
-  }
-}
-
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => { runNext(); ticking = false; });
-}, { passive: true });
-
-/* ---------- Gallery photos fade in on their own as you scroll ---------- */
-const fadeIO = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting){
-      en.target.classList.add('in');
-      fadeIO.unobserve(en.target);
-    }
-  });
-}, { threshold: 0.15 });
-document.querySelectorAll('.scrollfade').forEach(el => fadeIO.observe(el));
 
 /* ---------- Scratch cards ---------- */
-const scratched = new Set();
+function initScratch(card) {
+  const cvs = card.querySelector('canvas');
+  const ctx = cvs.getContext('2d');
+  let w = 0, h = 0, done = false, drawing = false, last = null, touched = false;
+  let resolveFn;
+  const promise = new Promise(r => resolveFn = r);
 
-function allRevealed(){
-  document.getElementById('scratchNote').classList.add('hide');
-  document.getElementById('timeLine').classList.add('in');
-  // give "7:00 A.M." time to fade in, then let the next section (the separator) play
-  setTimeout(() => { scratchDone = true; runNext(); }, 2000);
-}
-
-function initScratch(c, idx){
-  const card = c.parentElement;
-  const ctx = c.getContext('2d', { willReadFrequently: true });
-  const img = new Image();
-  let done = false, drawing = false, last = null;
-
-  function paint(){
-    const r = c.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    c.width = Math.max(1, Math.round(r.width * dpr));
-    c.height = Math.max(1, Math.round(r.height * dpr));
-    const W = c.width, H = c.height;
+  function size() {
+    const r = card.getBoundingClientRect();
+    w = cvs.width = Math.round(r.width);
+    h = cvs.height = Math.round(r.height);
+  }
+  function foil() {
+    size();
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#f4e6c0');
+    g.addColorStop(0.5, '#c9a24a');
+    g.addColorStop(1, '#eedba9');
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, W, H);
-    if (img.naturalWidth){
-      const s = Math.min(W / img.naturalWidth, H / img.naturalHeight);
-      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-    } else {
-      const g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, '#f4e6c0');
-      g.addColorStop(0.5, '#c9a24a');
-      g.addColorStop(1, '#eedba9');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(107,122,46,0.85)';
-      ctx.font = Math.round(H * 0.1) + "px 'Montserrat', sans-serif";
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('SCRATCH', W / 2, H / 2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(107,122,46,0.85)';
+    ctx.font = `600 ${Math.round(w * 0.13)}px Montserrat, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('SCRATCH', w / 2, h / 2);
+  }
+  function pos(e) {
+    const r = cvs.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (w / r.width), y: (e.clientY - r.top) * (h / r.height) };
+  }
+  function check() {
+    if (done) return;
+    const d = ctx.getImageData(0, 0, w, h).data;
+    let clear = 0, total = 0;
+    for (let i = 3; i < d.length; i += 16) {
+      total++;
+      if (d[i] < 128) clear++;
+    }
+    if (clear / total >= 0.4) {
+      done = true;
+      cvs.style.transition = 'opacity 1s';
+      cvs.style.opacity = '0';
+      cvs.style.pointerEvents = 'none';
+      resolveFn();
     }
   }
-
-  function pos(e){
-    const r = c.getBoundingClientRect();
-    return {
-      x: (e.clientX - r.left) * c.width / r.width,
-      y: (e.clientY - r.top) * c.height / r.height
-    };
-  }
-
-  function cut(p){
+  cvs.addEventListener('pointerdown', e => {
+    if (done) return;
+    touched = true;
+    drawing = true;
+    cvs.setPointerCapture(e.pointerId);
+    last = pos(e);
     ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineWidth = 0.09 * Math.max(w, h);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(c.width, c.height) * 0.09;
     ctx.beginPath();
-    const from = last || p;
-    ctx.moveTo(from.x, from.y);
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(last.x + 0.1, last.y + 0.1);
+    ctx.stroke();
+  });
+  cvs.addEventListener('pointermove', e => {
+    if (!drawing || done) return;
+    const p = pos(e);
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
     last = p;
-  }
-
-  function check(){
-    if (done) return;
-    const data = ctx.getImageData(0, 0, c.width, c.height).data;
-    let clear = 0, total = 0;
-    for (let i = 3; i < data.length; i += 16){
-      total++;
-      if (data[i] < 128) clear++;
-    }
-    if (total && clear / total >= 0.4){
-      done = true;
-      c.style.pointerEvents = 'none';
-      c.style.transition = 'opacity 0.8s ease';
-      c.style.opacity = '0';
-      scratched.add(idx);
-      if (scratched.size === 3) allRevealed();
-    }
-  }
-
-  c.addEventListener('pointerdown', e => {
-    if (done) return;
-    drawing = true;
-    last = null;
-    c.setPointerCapture(e.pointerId);
-    cut(pos(e));
   });
-  c.addEventListener('pointermove', e => {
-    if (!drawing || done) return;
-    cut(pos(e));
-  });
-  const end = () => {
-    if (!drawing) return;
-    drawing = false;
-    last = null;
-    check();
-  };
-  c.addEventListener('pointerup', end);
-  c.addEventListener('pointercancel', end);
+  const end = () => { if (!drawing) return; drawing = false; check(); };
+  cvs.addEventListener('pointerup', end);
+  cvs.addEventListener('pointercancel', end);
 
-  img.onload = paint;
-  img.onerror = paint;
-  img.src = c.dataset.src;
+  foil();
+  document.fonts.ready.then(() => { if (!touched && !done) foil(); });
+  return { promise };
+}
+const SCR = $$('.card').map(initScratch);
+
+/* ---------- Sequencer ---------- */
+let opened = false, idx = 0, busy = false;
+
+/* Runs */
+async function runWelcome() {
+  await letters($('#lead'), 50);
+  await sleep(800);
+  await letters($('#n1'), 60);
+  await sleep(800);
+  show($('#amp'), 1000);
+  await sleep(1000);
+  await letters($('#n3'), 60);
+}
+async function runParents() {
+  const ids = ['#p0', '#p1', '#p2', '#p3', '#p4', '#p5', '#p6', '#p7'];
+  for (let i = 0; i < ids.length; i++) {
+    await step($(ids[i]), i === 0 ? 1000 : 900, i === 0 ? 1000 : 500);
+  }
+}
+async function runRequest() {
+  const ws = [...words($('#req1')), ...words($('#req2'))];
+  await seen(ws[0]);
+  for (const w of ws) {
+    w.classList.add('on');
+    await sleep(500);
+  }
+  await step($('#couple'), 1000, 0);
+}
+async function runDate() {
+  await step($('#dEyebrow'), 900, 300);
+  await step($('#dTitle'), 900, 400);
+  for (const c of $$('.card')) await step(c, 900, 300);
+  show($('#scratchNote'), 900);
+  await Promise.all(SCR.map(s => s.promise));
+  $('#scratchNote').classList.remove('on');
+  await sleep(800);
+  await step($('#dTime'), 1200, 0);
+}
+async function runSeparator() {
+  await step($('#sepWrap'), 1200, 0);
+}
+async function runCeremony() {
+  await step($('#cEyebrow'), 900, 300);
+  await step($('#cTitle'), 900, 500);
+  await step($('#venue1'), 1200, 1200);
+  await step($('#venue2'), 1200, 0);
+}
+async function runVerse() {
+  await step($('#vTitle'), 900, 500);
+  await step($('#vPhoto'), 1000, 800);
+  const ws = words($('#verseText'));
+  await seen(ws[0]);
+  for (const w of ws) {
+    w.classList.add('on');
+    await sleep(500);
+  }
+  await sleep(300);
+  await step($('#vRef'), 1200, 0);
+}
+async function runStory() {
+  await step($('#sTitle'), 900, 400);
+  await step($('#sSub'), 900, 600);
+  for (const g of $$('#story .gal')) {
+    await seen(g);
+    show(g, 2500);
+    await sleep(2500);
+  }
+}
+async function runAttire() {
+  await step($('#aEyebrow'), 900, 300);
+  await step($('#aTitle'), 900, 400);
+  for (const id of ['#aFormal', '#aNinong', '#aNinang', '#aGuest', '#aPal']) {
+    await step($(id), 900, 500);
+  }
+  for (const s of $$('.sw')) await step(s, 900, 500);
+  await step($('#swNote'), 900, 500);
+  await step($('#aBox'), 900, 0);
+}
+async function runPrincipal() {
+  await step($('#principal .tintphoto'), 1000, 400);
+  await step($('#pEyebrow'), 900, 300);
+  await step($('#pTitle'), 900, 500);
+  for (const n of $$('#principal .pn')) await step(n, 900, 500);
+}
+async function runEntourage() {
+  await step($('#entourage .tintphoto'), 1000, 400);
+  await step($('#eEyebrow'), 900, 300);
+  await step($('#eTitle'), 900, 500);
+  for (const n of $$('#entourage .en')) await step(n, 900, 500);
+}
+async function runSecondary() {
+  await step($('#secondary .tintphoto'), 1000, 400);
+  await step($('#sEyebrow'), 900, 300);
+  await step($('#sdTitle'), 900, 500);
+  for (const n of $$('#secondary .sn')) await step(n, 900, 500);
+}
+async function runGift() {
+  await step($('#gEyebrow'), 900, 300);
+  await step($('#gTitle'), 900, 500);
+  await step($('#gPhoto'), 1000, 500);
+  await step($('#gMsg'), 1000, 0);
+}
+async function runCamera() {
+  await step($('#cameraPhoto'), 1200, 0);
+}
+async function runShare() {
+  await step($('#shTitle'), 900, 500);
+  await step($('#shL1'), 900, 500);
+  await step($('#shL2'), 900, 500);
+  await step($('#shL3'), 900, 500);
+  await step($('#shL4'), 900, 0);
+}
+async function runCountdown() {
+  await step($('#kEyebrow'), 900, 300);
+  await step($('#kTitle'), 900, 400);
+  for (const c of $$('#countdown .cd')) await step(c, 900, 300);
+  await step($('#kCap'), 900, 300);
+  await step($('#calBtn'), 900, 300);
+  await step($('#kSee'), 1200, 0);
 }
 
-document.querySelectorAll('.scratch-card canvas').forEach((c, i) => initScratch(c, i));
+const SEQ = [
+  { el: $('#welcome'),   run: runWelcome,   pause: 1000 },
+  { el: $('#parents'),   run: runParents,   pause: 1000 },
+  { el: $('#request'),   run: runRequest,   pause: 1000 },
+  { el: $('#date'),      run: runDate,      pause: 2000 },
+  { el: $('#separator'), run: runSeparator, pause: 2000 },
+  { el: $('#ceremony'),  run: runCeremony,  pause: 1000 },
+  { el: $('#verse'),     run: runVerse,     pause: 1000 },
+  { el: $('#story'),     run: runStory,     pause: 1000 },
+  { el: $('#attire'),    run: runAttire,    pause: 1000 },
+  { el: $('#principal'), run: runPrincipal, pause: 1000 },
+  { el: $('#entourage'), run: runEntourage, pause: 1000 },
+  { el: $('#secondary'), run: runSecondary, pause: 1000 },
+  { el: $('#gift'),      run: runGift,      pause: 1000 },
+  { el: $('#camera'),    run: runCamera,    pause: 1000 },
+  { el: $('#share'),     run: runShare,     pause: 1000 },
+  { el: $('#countdown'), run: runCountdown, pause: 0 }
+];
+
+async function tick() {
+  if (!opened || busy || idx >= SEQ.length) return;
+  const s = SEQ[idx];
+  if (!inView(s.el)) return;
+  busy = true;
+  try { await s.run(); } catch (err) { console.error(err); }
+  await sleep(s.pause);
+  idx++;
+  busy = false;
+  tick();
+}
+window.addEventListener('scroll', tick, { passive: true });
+window.addEventListener('resize', tick);
+
+/* ---------- Open invitation ---------- */
+$('#cover').addEventListener('click', () => {
+  if (opened || $('#flash').classList.contains('on')) return;
+  $('#flash').classList.add('on');
+  setTimeout(() => {
+    $('#cover').classList.add('gone');
+    document.body.classList.remove('locked');
+    window.scrollTo(0, 0);
+    $('#flash').classList.remove('on');
+    $('#musicBtn').classList.add('show');
+    opened = true;
+    const audio = $('#bgm');
+    audio.play().catch(() => {});
+    tick();
+  }, 1450);
+});
+
+/* ---------- Music toggle ---------- */
+$('#musicBtn').addEventListener('click', () => {
+  const audio = $('#bgm');
+  if (audio.paused) {
+    audio.play().catch(() => {});
+    $('#musicBtn').textContent = 'Pause music';
+  } else {
+    audio.pause();
+    $('#musicBtn').textContent = 'Play music';
+  }
+});
 
 /* ---------- Attire swatches ---------- */
-document.querySelectorAll('.swatch').forEach(b => {
-  b.addEventListener('click', () => {
-    document.querySelectorAll('.swatch').forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
-    document.getElementById('swatchName').textContent = b.dataset.name;
-    document.getElementById('swatchNote').textContent = b.dataset.note;
+$$('.sw').forEach(sw => {
+  sw.addEventListener('click', () => {
+    $('#swNote').textContent = sw.dataset.note;
   });
 });
 
-/* ---------- Countdown ---------- */
-const target = new Date("2027-01-09T07:00:00+08:00");
-const pad = n => String(n).padStart(2, '0');
-function tick(){
-  const diff = Math.max(0, target - new Date());
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor((diff % 86400000) / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
-  document.getElementById('cd-d').textContent = pad(d);
-  document.getElementById('cd-h').textContent = pad(h);
-  document.getElementById('cd-m').textContent = pad(m);
-  document.getElementById('cd-s').textContent = pad(s);
-}
-tick();
-setInterval(tick, 1000);
-
 /* ---------- Add to Calendar ---------- */
-document.getElementById('icsBtn').addEventListener('click', () => {
-  const lines = [
+$('#calBtn').addEventListener('click', () => {
+  const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//Invitation//EN',
@@ -1048,15 +749,33 @@ document.getElementById('icsBtn').addEventListener('click', () => {
     'LOCATION:St. Ignatius of Loyola Parish Church\\, Poblacion Torrijos\\, Marinduque',
     'END:VEVENT',
     'END:VCALENDAR'
-  ];
-  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = 'ampul-apple-wedding.ics';
   document.body.appendChild(a);
   a.click();
   a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+
+/* ---------- Countdown timer ---------- */
+const target = new Date("2027-01-09T07:00:00+08:00").getTime();
+function updateCountdown() {
+  const diff = Math.max(0, target - Date.now());
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  $('#cdDays').textContent = days;
+  $('#cdHours').textContent = hours;
+  $('#cdMins').textContent = mins;
+  $('#cdSecs').textContent = secs;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
