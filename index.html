@@ -45,7 +45,7 @@ img{display:block;max-width:100%}
 #cover{
   position:relative;
   height:100vh;height:100dvh;
-  background:#efe5cf url('images/cover-bg.jpg') center/cover no-repeat;
+  background:#efe5cf url('images/cover-bg.jpg?v=3') center/cover no-repeat;
   display:flex;align-items:flex-end;justify-content:center;
   padding-bottom:12vh;
   cursor:pointer;
@@ -85,7 +85,7 @@ img{display:block;max-width:100%}
 }
 .rv.in{opacity:1;transform:none}
 
-/* Photos that fade in on scroll */
+/* Photos that fade in as you scroll */
 .scrollfade{
   opacity:0;
   transform:translateY(24px);
@@ -186,7 +186,7 @@ img{display:block;max-width:100%}
   display:flex;align-items:center;justify-content:center;
   background:
     linear-gradient(rgba(250,246,238,.35),rgba(250,246,238,.35)),
-    url('images/welcome-bg.jpg') center/cover no-repeat;
+    url('images/welcome-bg.jpg?v=3') center/cover no-repeat;
   text-align:center;
   padding:70px 20px;
 }
@@ -201,14 +201,14 @@ img{display:block;max-width:100%}
 .wl-name{
   font-family:'Great Vibes',cursive;
   font-size:clamp(3.6rem,15vw,6rem);
-  line-height:1;
+  line-height:0.9;
   margin:0;
   color:var(--olive-dark);
 }
 .wl-amp{
   font-family:'Great Vibes',cursive;
   font-size:clamp(3rem,12vw,5rem);
-  line-height:1;
+  line-height:0.9;
   margin:0;
   color:var(--gold);
 }
@@ -255,6 +255,9 @@ img{display:block;max-width:100%}
   border-radius:14px;
 }
 
+/* Word-by-word split */
+.wd{display:inline-block}
+
 /* ---------- Date / scratch ---------- */
 .scratch-row{
   display:grid;grid-template-columns:repeat(3,1fr);
@@ -297,7 +300,6 @@ img{display:block;max-width:100%}
   position:relative;z-index:1;
   width:100%;height:auto;display:block;
 }
-/* Solid soft color behind transparent areas (sponsor photos) */
 .imgbox.tinted{background:var(--tint)}
 .imgbox.tinted::before{display:none}
 
@@ -357,7 +359,6 @@ img{display:block;max-width:100%}
   margin:36px 0 10px;
   padding:0 6px;
 }
-.wd{display:inline-block}
 .ref{
   font-family:'Montserrat',sans-serif;
   font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
@@ -502,7 +503,7 @@ img{display:block;max-width:100%}
   <div class="wrap">
     <p class="wl-lead lt" data-step="2">Welcome to the wedding ceremony of</p>
     <p class="wl-name lt" data-step="2">John Paul</p>
-    <p class="wl-amp rv" data-step="2">&amp;</p>
+    <p class="wl-amp rv" data-step="1">&amp;</p>
     <p class="wl-name lt" data-step="2">Apple Mhe</p>
   </div>
 </section>
@@ -510,23 +511,23 @@ img{display:block;max-width:100%}
 <!-- PARENTS -->
 <section id="parents" class="sec" data-seq-section>
   <div class="wrap">
-    <p class="regal rv" data-step="1.5">With the love and support of our parents</p>
-    <p class="parent rv" data-step="1.5" style="margin-top:30px">Mr. Rodolfo Reanzares</p>
-    <p class="p-amp rv" data-step="1.5">&amp;</p>
-    <p class="parent rv" data-step="1.5">Mrs. Jocelyn Reanzares</p>
-    <div class="gold-line rv" data-step="1.5"></div>
-    <p class="parent rv" data-step="1.5">Mr. Eduardo Nollora (+)</p>
-    <p class="p-amp rv" data-step="1.5">&amp;</p>
-    <p class="parent rv" data-step="1.5">Mrs. Marichu Nollora</p>
+    <p class="regal rv" data-step="1">With the love and support of our parents</p>
+    <p class="parent rv" data-step="0.5" style="margin-top:30px">Mr. Rodolfo Reanzares</p>
+    <p class="p-amp rv" data-step="0.5">&amp;</p>
+    <p class="parent rv" data-step="0.5">Mrs. Jocelyn Reanzares</p>
+    <div class="gold-line rv" data-step="0.5"></div>
+    <p class="parent rv" data-step="0.5">Mr. Eduardo Nollora (+)</p>
+    <p class="p-amp rv" data-step="0.5">&amp;</p>
+    <p class="parent rv" data-step="0.5">Mrs. Marichu Nollora</p>
   </div>
 </section>
 
 <!-- REQUEST -->
 <section id="request" class="sec" data-seq-section>
   <div class="wrap">
-    <p class="req rv" data-step="1.6">Request the honor of your presence</p>
-    <p class="request-lead rv" data-step="1.6">to witness and to celebrate with us as we exchange our marriage vows</p>
-    <img class="rv couple" data-step="1" src="images/couple.jpg" alt="John Paul and Apple Mhe" onerror="this.remove()">
+    <p class="req wf">Request the honor of your presence</p>
+    <p class="request-lead wf">to witness and to celebrate with us as we exchange our marriage vows</p>
+    <img class="rv couple" data-step="1" src="images/couple.jpg?v=3" alt="John Paul and Apple Mhe" onerror="this.alt='Photo not found: couple.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
   </div>
 </section>
 
@@ -538,15 +539,15 @@ img{display:block;max-width:100%}
     <div class="scratch-row rv">
       <div class="scratch-card">
         <span class="scratch-text">January</span>
-        <canvas data-src="images/scratch1.jpg"></canvas>
+        <canvas data-src="images/scratch1.jpg?v=3"></canvas>
       </div>
       <div class="scratch-card">
         <span class="scratch-text">9</span>
-        <canvas data-src="images/scratch2.jpg"></canvas>
+        <canvas data-src="images/scratch2.jpg?v=3"></canvas>
       </div>
       <div class="scratch-card">
         <span class="scratch-text">2027</span>
-        <canvas data-src="images/scratch3.jpg"></canvas>
+        <canvas data-src="images/scratch3.jpg?v=3"></canvas>
       </div>
     </div>
     <p class="note" id="scratchNote">Scratch each box to reveal the date</p>
@@ -554,20 +555,20 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- SECTION BREAKER -->
-<section class="breaker" data-seq-section>
-  <img class="rv band" data-step="0" data-hold="2" src="images/separate1.jpg" alt="" onerror="this.remove()">
+<!-- SECTION BREAKER (waits until all three scratch cards are revealed) -->
+<section class="breaker" data-seq-section data-gate="scratch" data-hold="2">
+  <img class="rv band" data-step="0" src="images/separate1.jpg?v=3" alt="" onerror="this.alt='Photo not found: separate1.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
 </section>
 
 <!-- CEREMONY & RECEPTION -->
-<section id="ceremony" class="sec flush bgphoto" data-seq-section style="--bg:url('images/church.jpg')">
+<section id="ceremony" class="sec flush bgphoto" data-seq-section style="--bg:url('images/church.jpg?v=3')">
   <div class="wrap">
     <p class="eyebrow rv">Where &amp; When</p>
     <h2 class="ttl-p rv">Ceremony &amp; Reception</h2>
 
     <div class="card rv" data-step="1.2">
-      <div class="imgbox" style="--bg:url('images/church.jpg')">
-        <img src="images/church.jpg" alt="St. Ignatius of Loyola Parish Church" onerror="this.parentElement.remove()">
+      <div class="imgbox" style="--bg:url('images/church.jpg?v=3')">
+        <img src="images/church.jpg?v=3" alt="St. Ignatius of Loyola Parish Church" onerror="this.alt='Photo not found: church.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
       </div>
       <h3 class="card-title">The Ceremony</h3>
       <p class="info"><span class="nl">Saturday, January 9, 2027 · 7:00 A.M.</span><br>St. Ignatius of Loyola Parish Church<br>Poblacion Torrijos, Marinduque</p>
@@ -577,8 +578,8 @@ img{display:block;max-width:100%}
     </div>
 
     <div class="card rv" data-step="1.2">
-      <div class="imgbox" style="--bg:url('images/reception.jpg')">
-        <img src="images/reception.jpg" alt="Sibuyao Covered Court" onerror="this.parentElement.remove()">
+      <div class="imgbox" style="--bg:url('images/reception.jpg?v=3')">
+        <img src="images/reception.jpg?v=3" alt="Sibuyao Covered Court" onerror="this.alt='Photo not found: reception.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
       </div>
       <h3 class="card-title">The Reception</h3>
       <p class="info">To follow<br>Sibuyao Covered Court<br>Barangay Sibuyao, Torrijos, Marinduque</p>
@@ -590,11 +591,11 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- VERSE (full screen) -->
-<section id="verse" class="sec verse-sec bgphoto dark" data-seq-section style="--bg:url('images/bible.jpg')">
+<section id="verse" class="sec verse-sec bgphoto dark" data-seq-section style="--bg:url('images/bible.jpg?v=3')">
   <div class="wrap">
     <h2 class="ttl rv" style="color:#ffffff">Our Bible Verse</h2>
-    <img class="rv verse-img" data-step="1" src="images/bible.jpg" alt="" onerror="this.remove()">
-    <p class="verse" id="verseText">I have found the one whom my soul loves.</p>
+    <img class="rv verse-img" data-step="1" src="images/bible.jpg?v=3" alt="" onerror="this.alt='Photo not found: bible.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
+    <p class="verse wf">I have found the one whom my soul loves.</p>
     <p class="ref rv" data-step="1.2">Song of Solomon 3:4</p>
   </div>
 </section>
@@ -606,11 +607,11 @@ img{display:block;max-width:100%}
     <p class="ttl-sub rv">Our Moments</p>
   </div>
   <div class="wrap" style="padding-top:20px">
-    <img class="scrollfade photo" src="images/gallery1.jpg" alt="" onerror="this.remove()">
-    <img class="scrollfade photo" src="images/gallery3.jpg" alt="" onerror="this.remove()">
-    <img class="scrollfade photo" src="images/gallery4.jpg" alt="" onerror="this.remove()">
-    <img class="scrollfade photo" src="images/gallery5.jpg" alt="" onerror="this.remove()">
-    <img class="scrollfade photo" src="images/gallery6.jpg" alt="" onerror="this.remove()">
+    <img class="scrollfade photo" src="images/gallery1.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery1.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
+    <img class="scrollfade photo" src="images/gallery3.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery3.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
+    <img class="scrollfade photo" src="images/gallery4.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery4.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
+    <img class="scrollfade photo" src="images/gallery5.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery5.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
+    <img class="scrollfade photo" src="images/gallery6.jpg?v=3" alt="" onerror="this.alt='Photo not found: gallery6.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
   </div>
 </section>
 
@@ -642,10 +643,10 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- PRINCIPAL SPONSORS -->
-<section id="principal" class="sec flush bgphoto" data-seq-section style="--bg:url('images/principal.jpg')">
+<section id="principal" class="sec flush bgphoto" data-seq-section style="--bg:url('images/principal.jpg?v=3')">
   <div class="wrap">
     <div class="imgbox tinted rv" data-step="1" style="--tint:#e6c9a0">
-      <img src="images/principal.jpg" alt="" onerror="this.parentElement.remove()">
+      <img src="images/principal.jpg?v=3" alt="" onerror="this.alt='Photo not found: principal.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
     </div>
     <p class="eyebrow rv">Honored Guests</p>
     <h2 class="ttl rv">Principal Sponsors</h2>
@@ -665,10 +666,10 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- ENTOURAGE -->
-<section id="entourage" class="sec flush bgphoto" data-seq-section style="--bg:url('images/entourage.jpg')">
+<section id="entourage" class="sec flush bgphoto" data-seq-section style="--bg:url('images/entourage.jpg?v=3')">
   <div class="wrap">
     <div class="imgbox tinted rv" data-step="1" style="--tint:#c9d3b4">
-      <img src="images/entourage.jpg" alt="" onerror="this.parentElement.remove()">
+      <img src="images/entourage.jpg?v=3" alt="" onerror="this.alt='Photo not found: entourage.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
     </div>
     <p class="eyebrow rv">Our Entourage</p>
     <h2 class="ttl rv">Entourage</h2>
@@ -688,10 +689,10 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- SECONDARY SPONSORS -->
-<section id="secondary" class="sec flush bgphoto" data-seq-section style="--bg:url('images/secondary.jpg')">
+<section id="secondary" class="sec flush bgphoto" data-seq-section style="--bg:url('images/secondary.jpg?v=3')">
   <div class="wrap">
     <div class="imgbox tinted rv" data-step="1" style="--tint:#efe6d2">
-      <img src="images/secondary.jpg" alt="" onerror="this.parentElement.remove()">
+      <img src="images/secondary.jpg?v=3" alt="" onerror="this.alt='Photo not found: secondary.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
     </div>
     <p class="eyebrow rv">Special Roles</p>
     <h2 class="ttl rv">Secondary Sponsors</h2>
@@ -717,10 +718,10 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- GIFT GUIDE -->
-<section id="gift" class="sec flush bgphoto" data-seq-section style="--bg:url('images/giftguide.jpg')">
+<section id="gift" class="sec flush bgphoto" data-seq-section style="--bg:url('images/giftguide.jpg?v=3')">
   <div class="wrap">
-    <div class="imgbox rv" data-step="1" style="--bg:url('images/giftguide.jpg')">
-      <img src="images/giftguide.jpg" alt="" onerror="this.parentElement.remove()">
+    <div class="imgbox rv" data-step="1" style="--bg:url('images/giftguide.jpg?v=3')">
+      <img src="images/giftguide.jpg?v=3" alt="" onerror="this.alt='Photo not found: giftguide.jpg';this.style.minHeight='120px';this.style.background='#f3ecdc'">
     </div>
     <p class="eyebrow rv">With Love</p>
     <h2 class="ttl rv">Gift Guide</h2>
@@ -782,7 +783,7 @@ cover.addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInvite(); }
 });
 
-/* ---------- Split welcome lines into letters ---------- */
+/* ---------- Split letters (welcome) ---------- */
 function splitLetters(el){
   const text = el.textContent.trim();
   el.textContent = '';
@@ -803,51 +804,49 @@ function splitLetters(el){
 }
 document.querySelectorAll('.lt').forEach(splitLetters);
 
-/* ---------- Split verse into words ---------- */
-(function splitVerse(){
-  const el = document.getElementById('verseText');
+/* ---------- Split into words (request lines and verse), 0.5 s apart ---------- */
+document.querySelectorAll('.wf').forEach(el => {
   const words = el.textContent.trim().split(/\s+/);
   el.textContent = '';
   words.forEach((w, i) => {
     const s = document.createElement('span');
     s.className = 'wd rv';
-    s.dataset.step = '1.5';
+    s.dataset.step = '0.5';
     s.textContent = w;
     el.appendChild(s);
     if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
   });
-})();
+});
 
-/* ---------- Timing for name lists ---------- */
-document.querySelectorAll('.sponsor, .person, .role').forEach(el => { el.dataset.step = '1.0'; });
+/* ---------- Name lists: 0.5 s per name ---------- */
+document.querySelectorAll('.sponsor, .person, .role').forEach(el => { el.dataset.step = '0.5'; });
 
 /* ---------- Sequenced sections ----------
    Each section plays only after the previous one has finished,
-   and only once it has scrolled into view. */
+   and only once it has scrolled into view.
+   The breaker waits until all three scratch cards are revealed. */
 const seqSecs = [...document.querySelectorAll('[data-seq-section]')];
 let nextIdx = 0;
 let busy = false;
+let scratchDone = false;
 
 function playSection(sec, done){
   let t = 0;
   sec.querySelectorAll('.rv, .lt').forEach(el => {
-    const raw = el.dataset.step;
     if (el.classList.contains('lt')){
-      const step = raw !== undefined ? parseFloat(raw) : 2;
       el.querySelectorAll('.ch').forEach((ch, i) => {
         ch.style.transitionDelay = (t + i * 0.05) + 's';
         ch.classList.add('in');
       });
-      t += step;
+      t += parseFloat(el.dataset.step ?? '2');
     } else {
-      const step = raw !== undefined ? parseFloat(raw) : 0.8;
       el.style.transitionDelay = t + 's';
       el.classList.add('in');
-      t += step;
+      t += parseFloat(el.dataset.step ?? '0.5');
     }
   });
-  const hold = sec.dataset.hold !== undefined ? parseFloat(sec.dataset.hold) + 1.8 : 2;
-  setTimeout(done, (t + hold) * 1000);
+  const hold = parseFloat(sec.dataset.hold ?? '0.5');
+  setTimeout(done, (t + 1.8 + hold) * 1000);
 }
 
 function revealAll(sec){
@@ -861,8 +860,9 @@ function runNext(){
   if (!opened || busy) return;
   while (nextIdx < seqSecs.length){
     const sec = seqSecs[nextIdx];
+    if (sec.dataset.gate === 'scratch' && !scratchDone) return;   // wait for all three scratches
     const r = sec.getBoundingClientRect();
-    if (r.bottom < 0){           // already scrolled past: show it at once
+    if (r.bottom < 0){           // already scrolled past: show at once
       revealAll(sec);
       nextIdx++;
       continue;
@@ -885,7 +885,7 @@ window.addEventListener('scroll', () => {
   requestAnimationFrame(() => { runNext(); ticking = false; });
 }, { passive: true });
 
-/* ---------- Photos that fade in as you scroll (one at a time) ---------- */
+/* ---------- Gallery photos fade in on their own as you scroll ---------- */
 const fadeIO = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if (en.isIntersecting){
@@ -902,6 +902,8 @@ const scratched = new Set();
 function allRevealed(){
   document.getElementById('scratchNote').classList.add('hide');
   document.getElementById('timeLine').classList.add('in');
+  // give "7:00 A.M." time to fade in, then let the next section (the separator) play
+  setTimeout(() => { scratchDone = true; runNext(); }, 2000);
 }
 
 function initScratch(c, idx){
