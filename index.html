@@ -12,6 +12,7 @@
   --cream:#faf6ee; --champagne:#e6c9a0; --olive:#6b7a2e; --olive-dark:#3e4a1f;
   --sage:#6f7d4f; --gold:#b8922f; --gold-light:#d8b56a; --text:#4a4f3a; --gray:#8a8a8a;
   --light-sage:#9bb487; --sage-gray:#7d8c6e;
+  --tint-sage:#e3eadb; --tint-champagne:#f4ebdc; --tint-olive:#ecebd3;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--cream);color:var(--text);font-family:'Libre Baskerville',Georgia,serif}
@@ -53,18 +54,18 @@ body.locked{overflow:hidden;height:100%}
 .gold{width:70px;height:1px;background:var(--gold);margin:26px auto}
 /* ---------- Request ---------- */
 .req{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.5;color:var(--sage)}
-.req.small{font-size:20px;color:var(--text);margin-top:6px}
+.req.small{font-size:20px;color:var(--text);margin-top:0}
+.req-script{font-family:'Great Vibes',cursive;font-size:44px;line-height:1;color:var(--sage);margin-bottom:0}
 /* ---------- The Date ---------- */
 #date{background:var(--cream)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 18px;width:100%;max-width:560px}
 .card{position:relative;aspect-ratio:3/4;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:clamp(16px,5vw,28px);color:var(--sage);white-space:nowrap;background:#fff}
 .card .missing{position:absolute;inset:0;min-height:0}
 .scratch-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--text);margin-bottom:6px}
 .time{font-family:'Playfair Display',serif;font-size:36px;color:var(--sage);margin-top:10px}
 /* ---------- Separator ---------- */
-#separator{min-height:60vh;padding:0;background:var(--cream)}
 .sepwrap{width:100%}
 /* ---------- Ceremony ---------- */
 #ceremony{background:var(--cream)}
@@ -78,7 +79,7 @@ body.locked{overflow:hidden;height:100%}
 #verse .title{color:#fff;font-size:32px;margin-bottom:34px}
 #verse .ph{max-width:460px;margin-bottom:44px}
 .verse{font-family:'Pinyon Script',cursive;font-size:42px;line-height:1.4;color:#fff;margin-bottom:34px}
-.verse .w{display:inline-block}
+.verse .w{display:inline-block;transition:opacity .3s ease}
 .verse-ref{font-family:'Montserrat',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:#fff}
 /* ---------- Story ---------- */
 #story{background:var(--cream)}
@@ -96,9 +97,9 @@ body.locked{overflow:hidden;height:100%}
 .swnote{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--sage);min-height:60px;max-width:460px;margin:8px auto 18px;line-height:1.5}
 .nowhite{background:var(--champagne);color:var(--olive-dark);padding:16px 18px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:.15em;text-transform:uppercase;max-width:460px;width:100%}
 /* ---------- Sponsors and entourage ---------- */
-#principal{background:#e6c9a0}
-#entourage{background:#c9d3b4}
-#secondary{background:#efe6d2}
+#principal{background:var(--tint-sage)}
+#entourage{background:var(--tint-champagne)}
+#secondary{background:var(--tint-olive)}
 .tintphoto{max-width:460px;margin:0 auto 30px}
 .role{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive-dark);margin-top:16px}
 .nlist{font-family:'Allura',cursive;font-size:30px;line-height:1.4;color:var(--olive-dark)}
@@ -152,14 +153,15 @@ body.locked{overflow:hidden;height:100%}
     <p class="pname fx" id="p5">Mr. Eduardo Nollora (+)</p>
     <p class="pamp fx" id="p6">&amp;</p>
     <p class="pname fx" id="p7">Mrs. Marichu Nollora</p>
+    <div class="ph fx" id="parentsPhoto"><img class="pimg" src="images/parents.jpg?v=3" alt="Parents"></div>
   </div>
 </section>
 <!-- Request -->
 <section class="sec" id="request">
   <div class="inner">
-    <p class="req" id="req1" data-text="Request the honor of your presence"></p>
+    <p class="req-script" id="req1" data-text="Request the honor of your presence"></p>
     <p class="req small" id="req2" data-text="to witness and to celebrate with us as we exchange our marriage vows"></p>
-    <div class="ph fx" id="couple" style="margin-top:34px"><img class="pimg" src="images/couple.jpg?v=3" alt="John Paul and Apple Mhe"></div>
+    <div class="sepwrap ph fx" id="sepWrap"><img class="pimg" src="images/separate1.jpg?v=3" alt=""></div>
   </div>
 </section>
 <!-- The Date -->
@@ -169,16 +171,13 @@ body.locked{overflow:hidden;height:100%}
     <h2 class="title pf fx" id="dTitle" style="font-family:'Playfair Display',serif;letter-spacing:.02em">The Date</h2>
     <p class="scratch-note fx" id="scratchNote">Scratch each box to reveal the date.</p>
     <div class="cards">
-      <div class="card fx" id="c1"><img src="images/scratch1.jpg?v=3" alt="January"><canvas></canvas></div>
-      <div class="card fx" id="c2"><img src="images/scratch2.jpg?v=3" alt="9"><canvas></canvas></div>
-      <div class="card fx" id="c3"><img src="images/scratch3.jpg?v=3" alt="2027"><canvas></canvas></div>
+      <div class="card fx" id="c1" data-cover="images/scratch1.jpg?v=3"><div class="reveal">January</div><canvas></canvas></div>
+      <div class="card fx" id="c2" data-cover="images/scratch2.jpg?v=3"><div class="reveal">9</div><canvas></canvas></div>
+      <div class="card fx" id="c3" data-cover="images/scratch3.jpg?v=3"><div class="reveal">2027</div><canvas></canvas></div>
     </div>
     <p class="time fx" id="dTime">7:00 A.M.</p>
+    <div class="ph fx" id="couple" style="margin-top:34px"><img class="pimg" src="images/couple.jpg?v=3" alt="John Paul and Apple Mhe"></div>
   </div>
-</section>
-<!-- Separator -->
-<section class="sec" id="separator">
-  <div class="sepwrap fx" id="sepWrap"><img class="pimg" src="images/separate1.jpg?v=3" alt=""></div>
 </section>
 <!-- Ceremony and Reception -->
 <section class="sec" id="ceremony">
@@ -295,7 +294,7 @@ body.locked{overflow:hidden;height:100%}
     <h2 class="title fx" id="sdTitle">Secondary Sponsors</h2>
     <p class="role sn fx">Candle</p>
     <p class="nlist sage sn fx">Trisha Jean P. Reanzares</p>
-    <p class="nlist sage sn fx">Rodolfo Jr .P. Reanzares</p>
+    <p class="nlist sage sn fx">Rodolfo Jr. P. Reanzares</p>
     <p class="role sn fx">Viel</p>
     <p class="nlist sage sn fx">Elma R. Nollora</p>
     <p class="nlist sage sn fx">Nolan R. Nollora</p>
@@ -313,15 +312,6 @@ body.locked{overflow:hidden;height:100%}
     <p class="nlist sage sn fx">Mhieharah May A. Reanzares</p>
   </div>
 </section>
-<!-- Gift Guide -->
-<section class="sec" id="gift">
-  <div class="inner">
-    <p class="eyebrow fx" id="gEyebrow">With Love</p>
-    <h2 class="title fx" id="gTitle">Gift Guide</h2>
-    <div class="ph fx" id="gPhoto"><img class="pimg" src="images/giftguide.jpg?v=3" alt="Gift Guide"></div>
-    <p class="giftmsg fx" id="gMsg">With all that we have, we've been truly blessed. Your presence and prayers are all that we requested. But if you desire to give nonetheless, monetary gift is one we requested.</p>
-  </div>
-</section>
 <!-- Camera -->
 <section class="sec" id="camera">
   <div class="inner">
@@ -336,6 +326,15 @@ body.locked{overflow:hidden;height:100%}
     <p class="shareline fx" id="shL2">Document our wedding from your perspective.</p>
     <p class="shareline fx" id="shL3">Tag us in your photos and kindly share with the hashtag</p>
     <p class="shareline tag fx" id="shL4">#JPickedhisApple</p>
+  </div>
+</section>
+<!-- Gift Guide -->
+<section class="sec" id="gift">
+  <div class="inner">
+    <p class="eyebrow fx" id="gEyebrow">With Love</p>
+    <h2 class="title fx" id="gTitle">Gift Guide</h2>
+    <div class="ph fx" id="gPhoto"><img class="pimg" src="images/giftguide.jpg?v=3" alt="Gift Guide"></div>
+    <p class="giftmsg fx" id="gMsg">With all that we have, we've been truly blessed. Your presence and prayers are all that we requested. But if you desire to give nonetheless, monetary gift is one we requested.</p>
   </div>
 </section>
 <!-- Countdown -->
@@ -423,31 +422,37 @@ function words(el) {
   return $$('.w', el);
 }
 /* ---------- Scratch cards ---------- */
+// Each card's cover is its scratch image (data-cover). Scratching erases the cover
+// to reveal the typed date underneath.
 function initScratch(card) {
   const cvs = card.querySelector('canvas');
   const ctx = cvs.getContext('2d', { willReadFrequently: true });
+  const cover = new Image();
+  let loaded = false;
   let w = 0, h = 0, done = false, drawing = false, last = null, touched = false;
   let resolveFn;
   const promise = new Promise(r => resolveFn = r);
+  cover.onload = () => { loaded = true; if (!touched && !done) paint(); };
+  cover.onerror = () => { if (!touched && !done) paint(); };
   function size() {
     const r = card.getBoundingClientRect();
     w = cvs.width = Math.max(1, Math.round(r.width));
     h = cvs.height = Math.max(1, Math.round(r.height));
   }
-  function foil() {
+  function paint() {
     size();
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#f4e6c0');
-    g.addColorStop(0.5, '#c9a24a');
-    g.addColorStop(1, '#eedba9');
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = g;
+    ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(107,122,46,0.85)';
-    ctx.font = `600 ${Math.round(w * 0.13)}px Montserrat, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('SCRATCH', w / 2, h / 2);
+    if (loaded && cover.naturalWidth) {
+      const s = Math.min(w / cover.naturalWidth, h / cover.naturalHeight);
+      const dw = cover.naturalWidth * s;
+      const dh = cover.naturalHeight * s;
+      ctx.drawImage(cover, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = '#d9dcc4';
+      ctx.fillRect(0, 0, w, h);
+    }
   }
   function pos(e) {
     const r = cvs.getBoundingClientRect();
@@ -497,10 +502,8 @@ function initScratch(card) {
   const end = () => { if (!drawing) return; drawing = false; check(); };
   cvs.addEventListener('pointerup', end);
   cvs.addEventListener('pointercancel', end);
-  foil();
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => { if (!touched && !done) foil(); });
-  }
+  paint();
+  cover.src = card.dataset.cover || '';
   return { promise };
 }
 const SCR = $$('.card').map(c => initScratch(c));
@@ -519,6 +522,7 @@ async function runParents() {
   for (let i = 0; i < ids.length; i++) {
     await step($(ids[i]), i === 0 ? 1000 : 900, i === 0 ? 1000 : 500);
   }
+  await step($('#parentsPhoto'), 1000, 0);
 }
 async function runRequest() {
   const ws = [...words($('#req1')), ...words($('#req2'))];
@@ -527,7 +531,7 @@ async function runRequest() {
     w.classList.add('on');
     await sleep(500);
   }
-  await step($('#couple'), 1000, 0);
+  await step($('#sepWrap'), 1000, 0);
 }
 async function runDate() {
   await step($('#dEyebrow'), 900, 300);
@@ -538,9 +542,7 @@ async function runDate() {
   $('#scratchNote').classList.remove('on');
   await sleep(800);
   await step($('#dTime'), 1200, 0);
-}
-async function runSeparator() {
-  await step($('#sepWrap'), 1200, 0);
+  await step($('#couple'), 1000, 0);
 }
 async function runCeremony() {
   await step($('#cEyebrow'), 900, 300);
@@ -555,7 +557,7 @@ async function runVerse() {
   if (ws.length) await seen(ws[0]);
   for (const w of ws) {
     w.classList.add('on');
-    await sleep(500);
+    await sleep(250);
   }
   await sleep(300);
   await step($('#vRef'), 1200, 0);
@@ -597,12 +599,6 @@ async function runSecondary() {
   await step($('#sdTitle'), 900, 500);
   for (const n of $$('#secondary .sn')) await step(n, 900, 500);
 }
-async function runGift() {
-  await step($('#gEyebrow'), 900, 300);
-  await step($('#gTitle'), 900, 500);
-  await step($('#gPhoto'), 1000, 500);
-  await step($('#gMsg'), 1000, 0);
-}
 async function runCamera() {
   await step($('#cameraPhoto'), 1200, 0);
 }
@@ -612,6 +608,12 @@ async function runShare() {
   await step($('#shL2'), 900, 500);
   await step($('#shL3'), 900, 500);
   await step($('#shL4'), 900, 0);
+}
+async function runGift() {
+  await step($('#gEyebrow'), 900, 300);
+  await step($('#gTitle'), 900, 500);
+  await step($('#gPhoto'), 1000, 500);
+  await step($('#gMsg'), 1000, 0);
 }
 async function runCountdown() {
   await step($('#kEyebrow'), 900, 300);
@@ -628,7 +630,6 @@ const SEQ = [
   { id: 'parents',   run: runParents,   pause: 1000 },
   { id: 'request',   run: runRequest,   pause: 1000 },
   { id: 'date',      run: runDate,      pause: 2000 },
-  { id: 'separator', run: runSeparator, pause: 2000 },
   { id: 'ceremony',  run: runCeremony,  pause: 1000 },
   { id: 'verse',     run: runVerse,     pause: 1000 },
   { id: 'story',     run: runStory,     pause: 1000 },
@@ -636,9 +637,9 @@ const SEQ = [
   { id: 'principal', run: runPrincipal, pause: 1000 },
   { id: 'entourage', run: runEntourage, pause: 1000 },
   { id: 'secondary', run: runSecondary, pause: 1000 },
-  { id: 'gift',      run: runGift,      pause: 1000 },
   { id: 'camera',    run: runCamera,    pause: 1000 },
   { id: 'share',     run: runShare,     pause: 1000 },
+  { id: 'gift',      run: runGift,      pause: 1000 },
   { id: 'countdown', run: runCountdown, pause: 0 }
 ];
 async function tick() {
