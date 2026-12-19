@@ -84,6 +84,15 @@ img{display:block;max-width:100%}
   transition:opacity 1.8s ease, transform 1.8s ease;
 }
 .rv.in{opacity:1;transform:none}
+
+/* Photos that fade in on scroll */
+.scrollfade{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 2.5s ease, transform 2.5s ease;
+}
+.scrollfade.in{opacity:1;transform:none}
+
 .time{
   font-family:'Playfair Display',Georgia,serif;
   font-size:2.2rem;
@@ -160,7 +169,7 @@ img{display:block;max-width:100%}
 }
 .gold-line{
   width:70px;height:1px;background:var(--gold);
-  margin:34px auto;
+  margin:26px auto;
 }
 .note{
   font-family:'Montserrat',sans-serif;
@@ -192,13 +201,15 @@ img{display:block;max-width:100%}
 .wl-name{
   font-family:'Great Vibes',cursive;
   font-size:clamp(3.6rem,15vw,6rem);
-  line-height:1.3;
+  line-height:1;
+  margin:0;
   color:var(--olive-dark);
 }
 .wl-amp{
   font-family:'Great Vibes',cursive;
   font-size:clamp(3rem,12vw,5rem);
-  line-height:1.3;
+  line-height:1;
+  margin:0;
   color:var(--gold);
 }
 .lt .w{display:inline-block;white-space:nowrap}
@@ -270,7 +281,7 @@ img{display:block;max-width:100%}
   cursor:pointer;touch-action:none;
 }
 
-/* ---------- Image boxes (uncropped; transparent areas show section photo) ---------- */
+/* ---------- Image boxes (uncropped) ---------- */
 .imgbox{
   position:relative;
   border-radius:12px;
@@ -286,6 +297,9 @@ img{display:block;max-width:100%}
   position:relative;z-index:1;
   width:100%;height:auto;display:block;
 }
+/* Solid soft color behind transparent areas (sponsor photos) */
+.imgbox.tinted{background:var(--tint)}
+.imgbox.tinted::before{display:none}
 
 /* ---------- Ceremony cards ---------- */
 .card{
@@ -486,24 +500,24 @@ img{display:block;max-width:100%}
 <!-- WELCOME -->
 <section id="welcome" data-seq-section>
   <div class="wrap">
-    <p class="wl-lead lt">Welcome to the wedding ceremony of</p>
-    <p class="wl-name lt">John Paul</p>
-    <p class="wl-amp rv">&amp;</p>
-    <p class="wl-name lt">Apple Mhe</p>
+    <p class="wl-lead lt" data-step="2">Welcome to the wedding ceremony of</p>
+    <p class="wl-name lt" data-step="2">John Paul</p>
+    <p class="wl-amp rv" data-step="2">&amp;</p>
+    <p class="wl-name lt" data-step="2">Apple Mhe</p>
   </div>
 </section>
 
 <!-- PARENTS -->
 <section id="parents" class="sec" data-seq-section>
   <div class="wrap">
-    <p class="regal rv" data-step="1.2">With the love and support of our parents</p>
-    <p class="parent rv" data-step="1.6" style="margin-top:30px">Mr. Rodolfo Reanzares</p>
-    <p class="p-amp rv" data-step="0.8">&amp;</p>
-    <p class="parent rv" data-step="1.6">Mrs. Jocelyn Reanzares</p>
-    <div class="gold-line rv" data-step="1.2"></div>
-    <p class="parent rv" data-step="1.6">Mr. Eduardo Nollora (+)</p>
-    <p class="p-amp rv" data-step="0.8">&amp;</p>
-    <p class="parent rv" data-step="1.6">Mrs. Marichu Nollora</p>
+    <p class="regal rv" data-step="1.5">With the love and support of our parents</p>
+    <p class="parent rv" data-step="1.5" style="margin-top:30px">Mr. Rodolfo Reanzares</p>
+    <p class="p-amp rv" data-step="1.5">&amp;</p>
+    <p class="parent rv" data-step="1.5">Mrs. Jocelyn Reanzares</p>
+    <div class="gold-line rv" data-step="1.5"></div>
+    <p class="parent rv" data-step="1.5">Mr. Eduardo Nollora (+)</p>
+    <p class="p-amp rv" data-step="1.5">&amp;</p>
+    <p class="parent rv" data-step="1.5">Mrs. Marichu Nollora</p>
   </div>
 </section>
 
@@ -512,7 +526,7 @@ img{display:block;max-width:100%}
   <div class="wrap">
     <p class="req rv" data-step="1.6">Request the honor of your presence</p>
     <p class="request-lead rv" data-step="1.6">to witness and to celebrate with us as we exchange our marriage vows</p>
-    <img class="rv couple" data-step="1" src="images/couple.jpeg" alt="John Paul and Apple Mhe" onerror="this.remove()">
+    <img class="rv couple" data-step="1" src="images/couple.jpg" alt="John Paul and Apple Mhe" onerror="this.remove()">
   </div>
 </section>
 
@@ -542,7 +556,7 @@ img{display:block;max-width:100%}
 
 <!-- SECTION BREAKER -->
 <section class="breaker" data-seq-section>
-  <img class="rv band" data-step="0.8" src="images/separate1.jpeg" alt="" onerror="this.remove()">
+  <img class="rv band" data-step="0" data-hold="2" src="images/separate1.jpg" alt="" onerror="this.remove()">
 </section>
 
 <!-- CEREMONY & RECEPTION -->
@@ -630,7 +644,7 @@ img{display:block;max-width:100%}
 <!-- PRINCIPAL SPONSORS -->
 <section id="principal" class="sec flush bgphoto" data-seq-section style="--bg:url('images/principal.jpg')">
   <div class="wrap">
-    <div class="imgbox rv" data-step="1" style="--bg:url('images/principal.jpg')">
+    <div class="imgbox tinted rv" data-step="1" style="--tint:#e6c9a0">
       <img src="images/principal.jpg" alt="" onerror="this.parentElement.remove()">
     </div>
     <p class="eyebrow rv">Honored Guests</p>
@@ -653,7 +667,7 @@ img{display:block;max-width:100%}
 <!-- ENTOURAGE -->
 <section id="entourage" class="sec flush bgphoto" data-seq-section style="--bg:url('images/entourage.jpg')">
   <div class="wrap">
-    <div class="imgbox rv" data-step="1" style="--bg:url('images/entourage.jpg')">
+    <div class="imgbox tinted rv" data-step="1" style="--tint:#c9d3b4">
       <img src="images/entourage.jpg" alt="" onerror="this.parentElement.remove()">
     </div>
     <p class="eyebrow rv">Our Entourage</p>
@@ -676,7 +690,7 @@ img{display:block;max-width:100%}
 <!-- SECONDARY SPONSORS -->
 <section id="secondary" class="sec flush bgphoto" data-seq-section style="--bg:url('images/secondary.jpg')">
   <div class="wrap">
-    <div class="imgbox rv" data-step="1" style="--bg:url('images/secondary.jpg')">
+    <div class="imgbox tinted rv" data-step="1" style="--tint:#efe6d2">
       <img src="images/secondary.jpg" alt="" onerror="this.parentElement.remove()">
     </div>
     <p class="eyebrow rv">Special Roles</p>
@@ -789,7 +803,7 @@ function splitLetters(el){
 }
 document.querySelectorAll('.lt').forEach(splitLetters);
 
-/* ---------- Split verse into words (1.5 s each) ---------- */
+/* ---------- Split verse into words ---------- */
 (function splitVerse(){
   const el = document.getElementById('verseText');
   const words = el.textContent.trim().split(/\s+/);
@@ -804,9 +818,8 @@ document.querySelectorAll('.lt').forEach(splitLetters);
   });
 })();
 
-/* ---------- Default timing for name lists ---------- */
-document.querySelectorAll('.sponsor, .person').forEach(el => { el.dataset.step = '2.3'; });
-document.querySelectorAll('.role').forEach(el => { el.dataset.step = '1.2'; });
+/* ---------- Timing for name lists ---------- */
+document.querySelectorAll('.sponsor, .person, .role').forEach(el => { el.dataset.step = '1.0'; });
 
 /* ---------- Sequenced sections ----------
    Each section plays only after the previous one has finished,
@@ -817,25 +830,28 @@ let busy = false;
 
 function playSection(sec, done){
   let t = 0;
-  sec.querySelectorAll('.rv:not(.scrollfade), .lt').forEach(el => {
+  sec.querySelectorAll('.rv, .lt').forEach(el => {
+    const raw = el.dataset.step;
     if (el.classList.contains('lt')){
-      const letters = el.querySelectorAll('.ch');
-      letters.forEach((ch, i) => {
-        ch.style.transitionDelay = (t + i * 0.07) + 's';
+      const step = raw !== undefined ? parseFloat(raw) : 2;
+      el.querySelectorAll('.ch').forEach((ch, i) => {
+        ch.style.transitionDelay = (t + i * 0.05) + 's';
         ch.classList.add('in');
       });
-      t += letters.length * 0.07 + 0.6;
+      t += step;
     } else {
+      const step = raw !== undefined ? parseFloat(raw) : 0.8;
       el.style.transitionDelay = t + 's';
       el.classList.add('in');
-      t += parseFloat(el.dataset.step) || 0.8;
+      t += step;
     }
   });
-  setTimeout(done, (t + 2) * 1000);
+  const hold = sec.dataset.hold !== undefined ? parseFloat(sec.dataset.hold) + 1.8 : 2;
+  setTimeout(done, (t + hold) * 1000);
 }
 
 function revealAll(sec){
-  sec.querySelectorAll('.rv:not(.scrollfade), .ch').forEach(el => {
+  sec.querySelectorAll('.rv, .ch').forEach(el => {
     el.style.transitionDelay = '0s';
     el.classList.add('in');
   });
