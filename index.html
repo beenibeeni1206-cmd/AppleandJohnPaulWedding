@@ -59,6 +59,7 @@ body.locked{overflow:hidden;height:100%}
 .req.small{font-size:22px;color:var(--text);margin-top:0}
 .req-script{font-family:'Great Vibes',cursive;font-size:44px;line-height:1;color:var(--sage);margin-bottom:0}
 #sepWrap{margin-top:34px}
+#request .w{transition:opacity 1s ease}
 /* ---------- The Date ---------- */
 #date{background:var(--cream)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 18px;width:100%;max-width:560px}
@@ -70,6 +71,7 @@ body.locked{overflow:hidden;height:100%}
 .time{font-family:'Playfair Display',serif;font-size:36px;color:var(--sage);margin-top:10px}
 /* ---------- Ceremony ---------- */
 #ceremony{background:var(--cream)}
+#cTitle{white-space:nowrap}
 .venue{background:#fffaf1;border-radius:8px;padding:22px 18px 26px;margin-bottom:46px;box-shadow:0 2px 12px rgba(0,0,0,.08);width:100%}
 .vt{font-family:'Libre Baskerville',serif;font-size:20px;color:var(--sage);margin:14px 0 10px;font-weight:700}
 .vd{font-family:'Libre Baskerville',serif;font-size:15px;line-height:1.7;color:var(--text)}
@@ -124,6 +126,10 @@ body.locked{overflow:hidden;height:100%}
 .cap{font-family:'Libre Baskerville',serif;font-size:15px;color:var(--cream);margin-bottom:18px}
 .btn-light{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.15em;text-transform:uppercase;padding:11px 22px;border:1px solid var(--cream);background:var(--cream);color:var(--olive-dark);border-radius:30px;cursor:pointer}
 .seeyou{font-family:'Satisfy',cursive;font-size:52px;color:var(--cream);margin-top:30px;line-height:1.2}
+/* ---------- Phone adjustments ---------- */
+@media (max-width:600px){
+  #cTitle{font-size:36px}
+}
 </style>
 </head>
 <body class="locked">
@@ -136,7 +142,7 @@ body.locked{overflow:hidden;height:100%}
 <!-- Welcome -->
 <section class="sec" id="welcome">
   <div class="inner">
-    <p class="lead" id="lead" data-text="Welcome to the wedding ceremony of"></p>
+    <p class="lead" id="lead" data-text="Welcome to Wedding Ceremony of"></p>
     <div class="nm" id="n1" data-text="John Paul"></div>
     <div class="amp fx" id="amp">&amp;</div>
     <div class="nm" id="n3" data-text="Apple Mhe"></div>
@@ -329,7 +335,7 @@ body.locked{overflow:hidden;height:100%}
     <p class="eyebrow fx" id="gEyebrow">With Love</p>
     <h2 class="stitle fx" id="gTitle">Gift Guide</h2>
     <div class="ph fx" id="gPhoto"><img class="pimg" src="images/giftguide.jpg?v=3" alt="Gift Guide"></div>
-    <p class="giftmsg fx" id="gMsg">With all that we have, we've been truly blessed. Your presence and prayers are all that we requested. But if you desire to give nonetheless, monetary gift is one we requested.</p>
+    <p class="giftmsg fx" id="gMsg">With all that we have, we've been truly blessed. Your presence and prayers are all that we requested. But if you desire to give nonetheless, <strong>monetary gift</strong> is one we requested.</p>
   </div>
 </section>
 <!-- Countdown -->
@@ -524,7 +530,7 @@ async function runRequest() {
   if (ws.length) await seen(ws[0]);
   for (const w of ws) {
     w.classList.add('on');
-    await sleep(500);
+    await sleep(200);
   }
   await step($('#sepWrap'), 1000, 0);
 }
