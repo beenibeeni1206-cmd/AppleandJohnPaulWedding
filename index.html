@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,7 +34,6 @@ body.locked{overflow:hidden;height:100%}
 .eyebrow{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
 .title{font-family:'Cinzel',serif;font-weight:600;color:var(--sage);font-size:30px;letter-spacing:.06em;margin-bottom:18px;line-height:1.2}
 .pf{font-family:'Playfair Display',serif;color:var(--sage)}
-.cor{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.5}
 .ph{width:100%;margin:0 auto 26px}
 .pimg{width:100%;height:auto;display:block;border-radius:4px}
 .missing{width:100%;min-height:180px;border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:13px;color:var(--olive-dark);padding:12px;background:rgba(255,255,255,.6)}
@@ -398,14 +396,16 @@ body.locked{overflow:hidden;height:100%}
 </main>
 
 <script>
-const $ = (s, r = document) => r.querySelector(s);
+/* ---------- Safe helpers ---------- */
+// If an element is missing, return a hidden placeholder so the script never throws on it.
+const $ = (s, r = document) => r.querySelector(s) || document.createElement('div');
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- Photo not found placeholder ---------- */
 document.addEventListener('error', e => {
   const img = e.target;
-  if (!(img instanceof HTMLImageElement)) return;
+  if (!(img instanceof HTMLImageElement) || !img.parentNode) return;
   const file = (img.getAttribute('src') || '').split('/').pop().split('?')[0];
   const box = document.createElement('div');
   box.className = 'missing';
@@ -415,10 +415,12 @@ document.addEventListener('error', e => {
 
 /* ---------- Helpers ---------- */
 function show(el, dur = 900) {
+  if (!el) return;
   el.style.transitionDuration = dur + 'ms';
   el.classList.add('on');
 }
 function inView(el) {
+  if (!el) return false;
   return el.getBoundingClientRect().top < innerHeight * 0.85;
 }
 function seen(el) {
@@ -441,7 +443,7 @@ async function step(el, dur = 900, gap = 500) {
   await sleep(gap);
 }
 async function letters(el, stagger = 50) {
-  const t = el.dataset.text;
+  const t = el.dataset.text || '';
   el.setAttribute('aria-label', t);
   el.innerHTML = '';
   [...t].forEach((c, i) => {
@@ -456,8 +458,9 @@ async function letters(el, stagger = 50) {
   await sleep(t.length * stagger + 600);
 }
 function words(el) {
-  const ws = el.dataset.text.split(' ');
-  el.setAttribute('aria-label', el.dataset.text);
+  const text = el.dataset.text || '';
+  const ws = text.split(' ');
+  el.setAttribute('aria-label', text);
   el.innerHTML = ws.map(w => `<span class="w">${w}</span>`).join(' ');
   return $$('.w', el);
 }
@@ -465,15 +468,15 @@ function words(el) {
 /* ---------- Scratch cards ---------- */
 function initScratch(card) {
   const cvs = card.querySelector('canvas');
-  const ctx = cvs.getContext('2d');
+  const ctx = cvs.getContext('2d', { willReadFrequently: true });
   let w = 0, h = 0, done = false, drawing = false, last = null, touched = false;
   let resolveFn;
   const promise = new Promise(r => resolveFn = r);
 
   function size() {
     const r = card.getBoundingClientRect();
-    w = cvs.width = Math.round(r.width);
-    h = cvs.height = Math.round(r.height);
+    w = cvs.width = Math.max(1, Math.round(r.width));
+    h = cvs.height = Math.max(1, Math.round(r.height));
   }
   function foil() {
     size();
@@ -495,14 +498,15 @@ function initScratch(card) {
     return { x: (e.clientX - r.left) * (w / r.width), y: (e.clientY - r.top) * (h / r.height) };
   }
   function check() {
-    if (done) return;
-    const d = ctx.getImageData(0, 0, w, h).data;
+    if (done || !w || !h) return;
+    let d;
+    try { d = ctx.getImageData(0, 0, w, h).data; } catch (err) { return; }
     let clear = 0, total = 0;
     for (let i = 3; i < d.length; i += 16) {
       total++;
       if (d[i] < 128) clear++;
     }
-    if (clear / total >= 0.4) {
+    if (total && clear / total >= 0.4) {
       done = true;
       cvs.style.transition = 'opacity 1s';
       cvs.style.opacity = '0';
@@ -514,7 +518,7 @@ function initScratch(card) {
     if (done) return;
     touched = true;
     drawing = true;
-    cvs.setPointerCapture(e.pointerId);
+    try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
     last = pos(e);
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineWidth = 0.09 * Math.max(w, h);
@@ -539,15 +543,14 @@ function initScratch(card) {
   cvs.addEventListener('pointercancel', end);
 
   foil();
-  document.fonts.ready.then(() => { if (!touched && !done) foil(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { if (!touched && !done) foil(); });
+  }
   return { promise };
 }
-const SCR = $$('.card').map(initScratch);
+const SCR = $$('.card').map(c => initScratch(c));
 
-/* ---------- Sequencer ---------- */
-let opened = false, idx = 0, busy = false;
-
-/* Runs */
+/* ---------- Section runners ---------- */
 async function runWelcome() {
   await letters($('#lead'), 50);
   await sleep(800);
@@ -565,7 +568,7 @@ async function runParents() {
 }
 async function runRequest() {
   const ws = [...words($('#req1')), ...words($('#req2'))];
-  await seen(ws[0]);
+  if (ws.length) await seen(ws[0]);
   for (const w of ws) {
     w.classList.add('on');
     await sleep(500);
@@ -595,7 +598,7 @@ async function runVerse() {
   await step($('#vTitle'), 900, 500);
   await step($('#vPhoto'), 1000, 800);
   const ws = words($('#verseText'));
-  await seen(ws[0]);
+  if (ws.length) await seen(ws[0]);
   for (const w of ws) {
     w.classList.add('on');
     await sleep(500);
@@ -665,31 +668,39 @@ async function runCountdown() {
   await step($('#kSee'), 1200, 0);
 }
 
+/* ---------- Sequencer ---------- */
+let opened = false, idx = 0, busy = false;
+
 const SEQ = [
-  { el: $('#welcome'),   run: runWelcome,   pause: 1000 },
-  { el: $('#parents'),   run: runParents,   pause: 1000 },
-  { el: $('#request'),   run: runRequest,   pause: 1000 },
-  { el: $('#date'),      run: runDate,      pause: 2000 },
-  { el: $('#separator'), run: runSeparator, pause: 2000 },
-  { el: $('#ceremony'),  run: runCeremony,  pause: 1000 },
-  { el: $('#verse'),     run: runVerse,     pause: 1000 },
-  { el: $('#story'),     run: runStory,     pause: 1000 },
-  { el: $('#attire'),    run: runAttire,    pause: 1000 },
-  { el: $('#principal'), run: runPrincipal, pause: 1000 },
-  { el: $('#entourage'), run: runEntourage, pause: 1000 },
-  { el: $('#secondary'), run: runSecondary, pause: 1000 },
-  { el: $('#gift'),      run: runGift,      pause: 1000 },
-  { el: $('#camera'),    run: runCamera,    pause: 1000 },
-  { el: $('#share'),     run: runShare,     pause: 1000 },
-  { el: $('#countdown'), run: runCountdown, pause: 0 }
+  { id: 'welcome',   run: runWelcome,   pause: 1000 },
+  { id: 'parents',   run: runParents,   pause: 1000 },
+  { id: 'request',   run: runRequest,   pause: 1000 },
+  { id: 'date',      run: runDate,      pause: 2000 },
+  { id: 'separator', run: runSeparator, pause: 2000 },
+  { id: 'ceremony',  run: runCeremony,  pause: 1000 },
+  { id: 'verse',     run: runVerse,     pause: 1000 },
+  { id: 'story',     run: runStory,     pause: 1000 },
+  { id: 'attire',    run: runAttire,    pause: 1000 },
+  { id: 'principal', run: runPrincipal, pause: 1000 },
+  { id: 'entourage', run: runEntourage, pause: 1000 },
+  { id: 'secondary', run: runSecondary, pause: 1000 },
+  { id: 'gift',      run: runGift,      pause: 1000 },
+  { id: 'camera',    run: runCamera,    pause: 1000 },
+  { id: 'share',     run: runShare,     pause: 1000 },
+  { id: 'countdown', run: runCountdown, pause: 0 }
 ];
 
 async function tick() {
   if (!opened || busy || idx >= SEQ.length) return;
   const s = SEQ[idx];
-  if (!inView(s.el)) return;
+  const el = document.getElementById(s.id);
+  if (!inView(el)) return;
   busy = true;
-  try { await s.run(); } catch (err) { console.error(err); }
+  try {
+    await s.run();
+  } catch (err) {
+    console.error('Section error:', s.id, err);
+  }
   await sleep(s.pause);
   idx++;
   busy = false;
@@ -710,7 +721,7 @@ $('#cover').addEventListener('click', () => {
     $('#musicBtn').classList.add('show');
     opened = true;
     const audio = $('#bgm');
-    audio.play().catch(() => {});
+    if (audio && audio.play) audio.play().catch(() => {});
     tick();
   }, 1450);
 });
@@ -730,7 +741,7 @@ $('#musicBtn').addEventListener('click', () => {
 /* ---------- Attire swatches ---------- */
 $$('.sw').forEach(sw => {
   sw.addEventListener('click', () => {
-    $('#swNote').textContent = sw.dataset.note;
+    $('#swNote').textContent = sw.dataset.note || '';
   });
 });
 
@@ -765,14 +776,10 @@ $('#calBtn').addEventListener('click', () => {
 const target = new Date("2027-01-09T07:00:00+08:00").getTime();
 function updateCountdown() {
   const diff = Math.max(0, target - Date.now());
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
-  const secs = Math.floor((diff % 60000) / 1000);
-  $('#cdDays').textContent = days;
-  $('#cdHours').textContent = hours;
-  $('#cdMins').textContent = mins;
-  $('#cdSecs').textContent = secs;
+  $('#cdDays').textContent = Math.floor(diff / 86400000);
+  $('#cdHours').textContent = Math.floor((diff % 86400000) / 3600000);
+  $('#cdMins').textContent = Math.floor((diff % 3600000) / 60000);
+  $('#cdSecs').textContent = Math.floor((diff % 60000) / 1000);
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
